@@ -16,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
         content="SIGNAL RADIO: Una señal abierta para la comunidad con diversidad cognitiva. 11 años de trayectoria siendo el puente para la convivencia e inclusión laboral del talento neurodivergente.">
-    <title>SIGNAL RADIO | La Primera Señal Abierta Neuro-Inclusiva - The First Neuro-Inclusive Open Signal</title>
+    <title>Programación semanal | SIGNAL RADIO</title>
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -37,573 +37,159 @@
     <meta property="twitter:image" content="https://signalradio.club/portada-signal-radio-asperger-para-asperger.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="signal.css">
     <link rel="icon" type="image/png" href="icono-signal.png">
     <link rel="manifest" href="manifest.json">
-
-    <!-- Boxicons for icons -->
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <style>
-        .player-container {
-            margin: 30px auto;
-            max-width: 600px;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            animation: fadeIn 1s ease-out;
-        }
-
-        .player-label {
-            color: var(--accent-primary);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-
-        audio {
-            width: 100%;
-            height: 40px;
-            outline: none;
-            filter: invert(0.9) hue-rotate(180deg);
-            /* Simple dark mode tweak for standard audio player */
-        }
-
-        /* Language Switcher Styles - Flags */
-        .lang-switch {
-            display: flex;
-            align-items: center;
-            background: rgba(0, 0, 0, 0.4);
-            border-radius: 30px;
-            padding: 4px;
-            margin-left: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            cursor: pointer;
-            position: relative;
-            height: 36px;
-            width: 74px;
-            transition: all 0.3s ease;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        .lang-option {
-            flex: 1;
-            text-align: center;
-            font-size: 1.2rem;
-            /* Larger for flags */
-            z-index: 2;
-            opacity: 0.5;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            line-height: 28px;
-            filter: grayscale(100%);
-            /* Flags grey when inactive */
-        }
-
-        .lang-option.active {
-            opacity: 1;
-            filter: grayscale(0%);
-            transform: scale(1.1);
-        }
-
-        .lang-bg {
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            width: 34px;
-            height: 28px;
-            background: rgba(255, 255, 255, 0.15);
-            /* Subtle highlight behind active flag */
-            border-radius: 50%;
-            transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
-            z-index: 1;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        /* State for English */
-        .lang-switch.en-active .lang-bg {
-            transform: translateX(34px);
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Mobile Adjustments for Lang Switch */
-        @media (max-width: 768px) {
-            .header-cta {
-                display: none;
-                /* Hide CTA on mobile to fit lang switch if needed, or adjust flex */
-            }
-
-            .header-container {
-                gap: 10px;
-            }
-
-            .lang-switch {
-                margin-left: auto;
-                margin-right: 10px;
-            }
-        }
-
-        .hero-actions {
-            flex-direction: column;
-        }
-
-        .cta-section h2 {
-            font-size: 2.5rem;
-        }
-
-        /* --- Custom Player Styles --- */
-        .custom-player-wrapper {
-            background: rgba(20, 20, 35, 0.6);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(0, 240, 255, 0.2);
-            border-radius: 20px;
-            padding: 20px 30px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            width: 100%;
-            max-width: 600px;
-            margin: 30px auto;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(0, 240, 255, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .custom-player-wrapper:hover {
-            border-color: rgba(0, 240, 255, 0.4);
-            box-shadow: 0 15px 50px rgba(0, 240, 255, 0.15);
-        }
-
-        /* Play Button */
-        .cp-play-btn {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            color: #000;
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
-            flex-shrink: 0;
-            position: relative;
-            z-index: 2;
-        }
-
-        .cp-play-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
-        }
-
-        .cp-play-btn:active {
-            transform: scale(0.95);
-        }
-
-        /* Waveform/Visualizer Mockup */
-        .cp-visualizer {
-            flex: 1;
-            display: flex;
-            align-items: flex-end;
-            /* Bars grow from bottom */
-            justify-content: space-between;
-            height: 30px;
-            gap: 3px;
-            opacity: 0.5;
-            transition: opacity 0.3s;
-        }
-
-        /* When playing, visualizer lights up */
-        .custom-player-wrapper.is-playing .cp-visualizer {
-            opacity: 1;
-        }
-
-        .cp-bar {
-            width: 4px;
-            background: var(--accent-primary);
-            border-radius: 2px;
-            height: 10%;
-            /* Default idle height */
-            animation: none;
-        }
-
-        .custom-player-wrapper.is-playing .cp-bar {
-            animation: soundWave 1.2s infinite ease-in-out;
-        }
-
-        /* Stagger animations for random look */
-        .cp-bar:nth-child(2n) {
-            animation-delay: 0.1s;
-        }
-
-        .cp-bar:nth-child(3n) {
-            animation-delay: 0.2s;
-        }
-
-        .cp-bar:nth-child(4n) {
-            animation-delay: 0.3s;
-        }
-
-        .cp-bar:nth-child(5n) {
-            animation-delay: 0.15s;
-        }
-
-        @keyframes soundWave {
-
-            0%,
-            100% {
-                height: 10%;
-                opacity: 0.5;
-            }
-
-            50% {
-                height: 100%;
-                opacity: 1;
-                box-shadow: 0 0 10px var(--accent-primary);
-            }
-        }
-
-        /* Track Info */
-        .cp-info {
-            position: absolute;
-            bottom: 5px;
-            left: 100px;
-            right: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            pointer-events: none;
-            /* Let clicks pass through */
-        }
-
-        .cp-status {
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 700;
-            color: var(--accent-primary);
-            font-size: 0.65rem;
-            margin-bottom: 2px;
-        }
-
-        .cp-track-name {
-            color: #fff;
-            font-weight: 500;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 250px;
-        }
-
-        /* Volume Control (Mini) */
-        .cp-volume {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .cp-volume i {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-
-        .cp-volume i:hover {
-            color: #fff;
-        }
-
-        .cp-vol-slider {
-            width: 60px;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 2px;
-            appearance: none;
-            outline: none;
-            cursor: pointer;
-        }
-
-        .cp-vol-slider::-webkit-slider-thumb {
-            appearance: none;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #fff;
-            cursor: pointer;
-            transition: transform 0.1s;
-        }
-
-        .cp-vol-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.3);
-            background: var(--accent-primary);
-        }
-
-        /* Mobile Adjustments */
-        @media (max-width: 600px) {
-            .cp-visualizer {
-                display: none;
-            }
-
-            /* Hide complex visualizer on mobile */
-            .custom-player-wrapper {
-                padding: 15px 20px;
-                flex-direction: row;
-                justify-content: space-between;
-            }
-
-            .cp-info {
-                position: static;
-                text-align: left;
-                width: 100%;
-                max-width: none;
-                margin-left: 15px;
-            }
-
-            .cp-status {
-                display: block;
-            }
-
-            .cp-track-name {
-                max-width: 180px;
-            }
-
-            .cp-volume {
-                display: none;
-            }
-
-            /* Hide volume on mobile, rely on system */
-        }
-    </style>
+    <script src="signal.js" defer></script>
 </head>
 
 <body>
-    <div class="cursor-glow"></div>
+    <p class="aviso" data-i18n="banner_text"><strong>✨ FELIZ AÑO NUEVO 2027.</strong> Signal Radio te desea un año tranquilo, a tu ritmo y a tu manera. Gracias por escucharnos.</p>
 
-    <header id="main-header">
-        <div class="notification-banner">
-            <div class="banner-content">
-                <span class="banner-tag" style="background: var(--accent-primary); color: #000;"
-                    data-i18n="banner_tag">✨ FELIZ AÑO NUEVO 2027</span>
-                <span data-i18n="banner_text">
-                    Signal Radio te desea un año tranquilo, a tu ritmo y a tu manera. Gracias por escucharnos.
-                </span>
-            </div>
-        </div>
-        <div class="container header-container">
-            <div class="logo">
-                <!-- Año nuevo 2027: al terminar, volver a logo-4.png -->
-                <img src="logo-2027.png" alt="Signal Radio, feliz 2027" class="logo-img">
-            </div>
-
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="/#about" data-i18n="nav_about">Quiénes somos</a></li>
-                    <li><a href="/#services" data-i18n="nav_what_we_do">Qué hacemos</a></li>
-                    <li><a href="/#values" data-i18n="nav_impact">Impacto</a></li>
-                    <li><a href="programacion" class="active" style="display: inline-flex; align-items: center;"><span
-                                data-i18n="nav_schedule_menu">Programación</span> <span
-                                style="background: #ff4757; color: white; font-size: 0.6rem; font-weight: bold; padding: 2px 6px; border-radius: 10px; margin-left: 8px; animation: bounce 2s infinite;">NUEVO</span></a>
-                    </li>
-                </ul>
+    <header class="cabecera cristal">
+        <div class="caja">
+            <!-- Año nuevo 2027: al terminar, volver a logo-4.png -->
+            <a class="logo" href="/"><img src="logo-2027.png" alt="Signal Radio, feliz 2027" width="590" height="330"></a>
+            <nav class="menu" id="menu">
+                <a href="/#services" data-i18n="nav_what_we_do">Qué hacemos</a>
+                <a href="/#about" data-i18n="nav_about">Quiénes somos</a>
+                <a href="/#signal-spaces" data-i18n="nav_spaces">Para tu negocio</a>
+                <a href="programacion" aria-current="page" data-i18n="nav_schedule">Programación</a>
             </nav>
-
-            <!-- Language Switcher -->
-            <div class="lang-switch" id="langSwitch" onclick="toggleLanguage()" aria-label="Cambiar idioma">
-                <div class="lang-bg"></div>
-                <div class="lang-option active" id="btn-es">🇪🇸</div>
-                <div class="lang-option" id="btn-en">🇺🇸</div>
-            </div>
-
-            <div class="header-cta">
-                <a href="/#listen" class="btn btn-primary btn-sm" data-i18n="nav_listen">Escuchar ahora</a>
-            </div>
-
-            <button class="mobile-menu-btn" aria-label="Abrir menú" style="position: relative;">
-                <i class='bx bx-menu'></i>
-                <span class="menu-alert-badge"
-                    style="position: absolute; top: -5px; right: -5px; background: #ff4757; color: white; font-size: 0.5rem; font-weight: bold; padding: 2px 5px; border-radius: 10px; border: 2px solid #000; box-shadow: 0 0 5px rgba(255, 71, 87, 0.5);">1</span>
-            </button>
+            <button class="idioma" id="idioma" type="button" lang="en">English</button>
+            <button class="boton" type="button" data-escuchar data-i18n="nav_listen">Escuchar ahora</button>
+            <button class="abrir-menu" id="abrir-menu" type="button" aria-expanded="false" aria-controls="menu" data-i18n="menu">Menú</button>
         </div>
     </header>
 
     <main>
-        <!-- Weekly Schedule -->
-        <section id="schedule" class="section" style="padding-top: 120px;" style="padding-bottom: 50px;">
-            <div class="container text-center">
-                <h2 class="section-title" style="margin-bottom: 50px;"><span
-                        data-i18n="schedule_title_1">Programación</span> <span class="text-highlight"
-                        data-i18n="schedule_title_2">Semanal</span></h2>
-
-
-
-                <!-- Card 1: Hablando de Futbol -->
-                <div class="schedule-card" id="schedule-futbol" style="border-left: 4px solid #00f0ff;">
-                    <div class="schedule-badge" data-i18n="s_daily">LUNES A DOMINGO</div>
-                    <h3 class="schedule-title"><a href="https://futbol.signalradio.club" target="_blank"
-                            style="color: inherit; text-decoration: underline; text-decoration-color: var(--accent-primary);">Hablando
-                            de Fútbol con Gómez y López</a></h3>
-                    <p class="schedule-topic"><span data-i18n="s_futbol_desc">Análisis, debate y pasión por el deporte
-                            rey desde una perspectiva única.</span></p>
-                    <p class="schedule-guest"><strong>Hosts:</strong> Gómez & López</p>
-                    <div class="schedule-details">
-                        <div class="schedule-time">
-                            <i class='bx bx-time'></i> 🇪🇸 10:00 PM | 🇦🇷 5:00 PM | 🇻🇪 4:00 PM | 🇨🇴 3:00 PM | 🇲🇽 2:00 PM
-                        </div>
-                        <button
-                            onclick="shareItem('schedule-futbol', 'Hablando de Fútbol con Gómez y López', '⚽🔥 ¡Acompáñanos a Hablando de Fútbol con Gómez y López! Análisis, debate y pasión por el deporte rey desde una perspectiva única.\\n\\nEscúchalo aquí: {url}')"
-                            class="btn btn-primary btn-sm"
-                            style="border-radius: 10px; display: inline-flex; align-items: center; gap: 5px;">
-                            <i class='bx bx-share-alt'></i> Compartir
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Card: Charlas Talks -->
-                <div class="schedule-card" id="schedule-talks" style="margin-top: 60px; border-left: 4px solid #f0f;">
-                    <div class="schedule-badge" data-i18n="s_wed_fri">MIÉRCOLES Y VIERNES</div>
-                    <h3 class="schedule-title" data-i18n="s_talks_title">Charlas Talks: Construyendo Realidades</h3>
-                    <p class="schedule-topic" data-i18n="s_talks_desc">Conversaciones que inspiran y transforman
-                        realidades.</p>
-                    <div class="schedule-details">
-                        <div class="schedule-time">
-                            <i class='bx bx-time'></i> 🇪🇸 7:30 PM | 🇦🇷 2:30 PM | 🇻🇪 1:30 PM | 🇨🇴 12:30 PM | 🇲🇽 11:30 AM
-                        </div>
-                        <button
-                            onclick="shareItem('schedule-talks', 'Charlas Talks: Construyendo Realidades', '🗣️✨ ¡Únete a Charlas Talks en Signal Radio! Conversaciones que inspiran y transforman realidades.\\n\\nEscúchalo aquí: {url}')"
-                            class="btn btn-primary btn-sm"
-                            style="border-radius: 10px; display: inline-flex; align-items: center; gap: 5px;">
-                            <i class='bx bx-share-alt'></i> Compartir
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Card: Sintonizando -->
-                <div class="schedule-card" id="schedule-sintonizando" style="margin-top: 60px;">
-                    <div class="schedule-badge" data-i18n="s_daily">LUNES A DOMINGO</div>
-                    <h3 class="schedule-title">Sintonizando con el Autismo</h3>
-                    <p class="schedule-topic"><span data-i18n="s_sint_topic">Invitados Varios</span></p>
-                    <div class="schedule-details">
-                        <div class="schedule-time">
-                            <i class='bx bx-time'></i> 🌞 🇪🇸 2:00 PM | 🇦🇷 9:00 AM | 🇻🇪 8:00 AM | 🇨🇴 7:00 AM | 🇲🇽 6:00 AM <br>
-                            <i class='bx bx-time'></i> 🌙 🇪🇸 2:00 AM (+1) | 🇦🇷 9:00 PM | 🇻🇪 8:00 PM | 🇨🇴 7:00 PM | 🇲🇽 6:00 PM
-                        </div>
-                        <button
-                            onclick="shareItem('schedule-sintonizando', 'Sintonizando con el Autismo', '📻💙 ¡Escucha Sintonizando con el Autismo en Signal Radio! Un espacio de conexión y aprendizaje.\\n\\nEscúchalo aquí: {url}')"
-                            class="btn btn-primary btn-sm"
-                            style="border-radius: 10px; display: inline-flex; align-items: center; gap: 5px;">
-                            <i class='bx bx-share-alt'></i> Compartir
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Card: Mr Sebas -->
-                <div class="schedule-card" id="schedule-sebas" style="margin-top: 60px; border-left: 4px solid #ff4757;">
-                    <div class="schedule-badge" data-i18n="s_tue_thu_fri">MARTES, JUEVES Y VIERNES</div>
-                    <h3 class="schedule-title">Mr Sebas el Podcast</h3>
-                    <p class="schedule-topic"><span>Con Sebastián Espino Corvera</span></p>
-                    <div class="schedule-details">
-                        <div class="schedule-time">
-                            <i class='bx bx-time'></i> Martes y Jueves: 🇪🇸 5:00 PM | 🇦🇷 1:00 PM | 🇻🇪 12:00 PM | 🇨🇴 11:00 AM | 🇲🇽 10:00 AM <br>
-                            <i class='bx bx-time'></i> Viernes: 🇪🇸 2:00 AM (+1) | 🇦🇷 6:00 PM | 🇻🇪 7:00 PM | 🇨🇴 8:00 PM | 🇲🇽 7:00 PM
-                        </div>
-                        <button
-                            onclick="shareItem('schedule-sebas', 'Mr Sebas el Podcast', '🎙️✨ ¡No te pierdas Mr Sebas el Podcast en Signal Radio!\\n\\nEscúchalo aquí: {url}')"
-                            class="btn btn-primary btn-sm"
-                            style="border-radius: 10px; display: inline-flex; align-items: center; gap: 5px;">
-                            <i class='bx bx-share-alt'></i> Compartir
-                        </button>
-                    </div>
-                </div>
+        <div class="caja">
+            <div class="titulo-pagina">
+                <h1 data-i18n="schedule_title">Programación <span class="acento">semanal</span></h1>
+                <p data-i18n="schedule_desc">La hora grande es tu hora local. Debajo, la de cada país; (+1) significa al día siguiente.</p>
             </div>
-
-                <!-- El Espectro Semanal -->
-                <div style="margin: 60px auto 0; max-width: 800px; padding: 28px; border-radius: 20px; background: rgba(255,255,255,0.04); border: 1px solid var(--accent-primary); text-align: center;">
-                    <h3 style="color: #fff; font-size: 1.4rem; margin-bottom: 8px;" data-i18n="espectro_title">📬 ¿Te gusta lo que suena? Recibe El Espectro Semanal</h3>
-                    <p style="color: #a0a0b0; margin: 0 auto 20px; max-width: 600px; font-size: 0.95rem;" data-i18n="espectro_desc">El boletín gratuito de Asperger para Asperger: novedades de Signal Radio y de la comunidad, guías prácticas y el stand de la semana. Cada fin de semana en tu correo.</p>
-                    <a href="https://lp.aspergerparaasperger.org/22y6bbul?origen=signal" target="_blank" rel="noopener" class="btn btn-primary btn-lg" style="border-radius: 50px;" data-i18n="espectro_btn">Suscribirme gratis</a>
+            <article class="programa" id="schedule-futbol">
+                <div>
+                    <h2><a href="https://futbol.signalradio.club">Hablando de Fútbol con Gómez y López</a></h2>
+                    <p data-i18n="s_futbol_desc">Análisis, debate y pasión por el deporte rey desde una perspectiva única, con Gómez y López.</p>
+                    <button class="boton linea" type="button" data-comparte data-i18n="share">Compartir</button>
                 </div>
+                <div class="emisiones">
+                        <div data-hora="15:00">
+                            <p class="dias" data-i18n="d_daily">Lunes a domingo</p>
+                            <p class="local">3:00 PM (hora de Bogotá)</p>
+                            <ul class="paises"></ul>
+                        </div>
+                </div>
+            </article>
+            <article class="programa" id="schedule-talks">
+                <div>
+                    <h2 data-i18n="s_talks_title">Charlas Talks: Construyendo Realidades</h2>
+                    <p data-i18n="s_talks_desc">Conversaciones que inspiran y transforman realidades.</p>
+                    <button class="boton linea" type="button" data-comparte data-i18n="share">Compartir</button>
+                </div>
+                <div class="emisiones">
+                        <div data-hora="12:30">
+                            <p class="dias" data-i18n="d_wed_fri">Miércoles y viernes</p>
+                            <p class="local">12:30 PM (hora de Bogotá)</p>
+                            <ul class="paises"></ul>
+                        </div>
+                </div>
+            </article>
+            <article class="programa" id="schedule-sintonizando">
+                <div>
+                    <h2>Sintonizando con el Autismo</h2>
+                    <p data-i18n="s_sint_desc">Con invitados varios.</p>
+                    <button class="boton linea" type="button" data-comparte data-i18n="share">Compartir</button>
+                </div>
+                <div class="emisiones">
+                        <div data-hora="07:00">
+                            <p class="dias" data-i18n="d_daily">Lunes a domingo</p>
+                            <p class="local">7:00 AM (hora de Bogotá)</p>
+                            <ul class="paises"></ul>
+                        </div>
+                        <div data-hora="19:00">
+                            <p class="dias" data-i18n="d_daily">Lunes a domingo</p>
+                            <p class="local">7:00 PM (hora de Bogotá)</p>
+                            <ul class="paises"></ul>
+                        </div>
+                </div>
+            </article>
+            <article class="programa" id="schedule-sebas">
+                <div>
+                    <h2>Mr Sebas el Podcast</h2>
+                    <p data-i18n="s_sebas_desc">Con Sebastián Espino Corvera.</p>
+                    <button class="boton linea" type="button" data-comparte data-i18n="share">Compartir</button>
+                </div>
+                <div class="emisiones">
+                        <div data-hora="11:00">
+                            <p class="dias" data-i18n="d_tue_thu">Martes y jueves</p>
+                            <p class="local">11:00 AM (hora de Bogotá)</p>
+                            <ul class="paises"></ul>
+                        </div>
+                        <div data-hora="20:00">
+                            <p class="dias" data-i18n="d_fri">Viernes</p>
+                            <p class="local">8:00 PM (hora de Bogotá)</p>
+                            <ul class="paises"></ul>
+                        </div>
+                </div>
+            </article>
+            <article class="programa">
+                <h2 data-i18n="espectro_title">¿Te gusta lo que suena? Recibe El Espectro Semanal</h2>
+                <div>
+                    <p data-i18n="espectro_desc">El boletín gratuito de Asperger para Asperger: novedades de Signal Radio y de la comunidad, guías prácticas y el stand de la semana. Cada fin de semana en tu correo.</p>
+                    <p style="margin-top: 20px"><a class="boton" href="https://lp.aspergerparaasperger.org/22y6bbul?origen=signal" data-i18n="espectro_btn">Suscribirme gratis</a></p>
+                </div>
+            </article>
+        </div>
+    </main>
 
-            </div>
-        </section>
-    <script>
-        // Translations
-        const translations = {
-            'es': {
-                'nav_espectro': '📬 El Espectro',
-                'espectro_title': '📬 ¿Te gusta lo que suena? Recibe El Espectro Semanal',
-                'espectro_desc': 'El boletín gratuito de Asperger para Asperger: novedades de Signal Radio y de la comunidad, guías prácticas y el stand de la semana. Cada fin de semana en tu correo.',
-                'espectro_btn': 'Suscribirme gratis',
-                'banner_tag': '✨ FELIZ AÑO NUEVO 2027',
-                'banner_text': 'Signal Radio te desea un año tranquilo, a tu ritmo y a tu manera. Gracias por escucharnos.',
-            },
-            'en': {
-                'nav_espectro': '📬 Newsletter',
-                'espectro_title': '📬 Like what you hear? Get El Espectro Semanal',
-                'espectro_desc': 'The free Asperger para Asperger newsletter (in Spanish): Signal Radio and community news, practical guides and the booth of the week. Every weekend in your inbox.',
-                'espectro_btn': 'Subscribe for free',
-                'banner_tag': '✨ HAPPY NEW YEAR 2027',
-                'banner_text': 'Signal Radio wishes you a peaceful year, at your own pace and in your own way. Thank you for listening.',
-            }
-        };
+    <footer class="pie">
+        <div class="caja">
+            <img src="logo.png" alt="Asperger para Asperger" width="600" height="400" loading="lazy">
+            <nav>
+                <a href="https://instagram.com/aspergerparaasperger">Instagram</a>
+                <a href="https://x.com/paraasperger">X</a>
+                <a href="https://www.linkedin.com/company/asperger-para-asperger">LinkedIn</a>
+                <a href="https://www.aspergerparaasperger.org/politica-de-privacidad/" data-i18n="privacy">Privacidad</a>
+                <a href="https://www.aspergerparaasperger.org/terminos-y-condiciones/" data-i18n="terms">Términos</a>
+                <a href="mailto:info@aspergerparaasperger.org" data-i18n="contact">Contacto</a>
+            </nav>
+            <p class="derechos" data-i18n="rights">© 2027 Signal Radio, una iniciativa de Asperger para Asperger®. Todos los derechos reservados.</p>
+        </div>
+    </footer>
 
-        function toggleLanguage() {
-            const currentLang = localStorage.getItem('siteLang') === 'en' ? 'en' : 'es';
-            const newLang = currentLang === 'es' ? 'en' : 'es';
-            updateLanguageDOM(newLang);
-        }
+    <div class="barra cristal" id="barra">
+            <button class="tocar" type="button" aria-label="Escuchar">
+                    <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l16 9-16 9z"/></svg>
+                    <svg class="pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>
+                </button>
+            <p><strong>Signal Radio</strong><br><span class="estado suave">Listo para escuchar</span></p>
+            <button class="boton linea" type="button" data-abre="mensaje" data-i18n="request">Pedir canción</button>
+    </div>
+    <audio id="radio" preload="none"></audio>
 
-        function updateLanguageDOM(lang) {
-            localStorage.setItem('siteLang', lang);
-            const switchEl = document.getElementById('langSwitch');
-            if (switchEl) {
-                if (lang === 'en') {
-                    switchEl.classList.add('en-active');
-                    document.getElementById('btn-en').classList.add('active');
-                    document.getElementById('btn-es').classList.remove('active');
-                } else {
-                    switchEl.classList.remove('en-active');
-                    document.getElementById('btn-es').classList.add('active');
-                    document.getElementById('btn-en').classList.remove('active');
-                }
-            }
-            const texts = translations[lang];
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (texts[key]) {
-                    el.innerHTML = texts[key];
-                }
-            });
-            document.documentElement.lang = lang;
-        }
+    <dialog class="cristal" id="mensaje" aria-labelledby="mensaje-titulo">
+        <button class="boton linea cerrar" type="button" data-i18n="close">Cerrar</button>
+        <h2 id="mensaje-titulo" data-i18n="comment_title">Sugiere música o envía un mensaje</h2>
+        <form class="formulario" id="formulario">
+            <label><span data-i18n="f_name">Tu nombre</span><input name="nombre" autocomplete="name" required></label>
+            <label><span data-i18n="f_email">Tu correo (opcional)</span><input name="correo" type="email" autocomplete="email"></label>
+            <label><span data-i18n="f_type">Tipo de mensaje</span>
+                <select name="tipo">
+                    <option value="General" data-i18n="opt_general">Mensaje general</option>
+                    <option value="Focus" data-i18n="opt_focus">Música para concentrarse</option>
+                    <option value="Relax" data-i18n="opt_relax">Música para relajarse</option>
+                    <option value="Energy" data-i18n="opt_energy">Música para subir el ánimo</option>
+                </select>
+            </label>
+            <div class="visually-hidden" aria-hidden="true"><input name="b_check" tabindex="-1" autocomplete="off"></div>
+            <label><span data-i18n="f_msg">Tu sugerencia de canción o mensaje</span><textarea name="mensaje" required></textarea></label>
+            <button class="boton" type="submit" data-i18n="send">Enviar mensaje</button>
+            <p id="aviso-envio" role="status"></p>
+        </form>
+    </dialog>
+</body>
 
-        // Initialize language on page load
-        document.addEventListener('DOMContentLoaded', function() {
-            const savedLang = localStorage.getItem('siteLang') || 'es';
-            updateLanguageDOM(savedLang);
-        });
-    </script>
+</html>

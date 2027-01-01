@@ -37,2084 +37,265 @@
     <meta property="twitter:image" content="https://signalradio.club/portada-signal-radio-asperger-para-asperger.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=7">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="signal.css">
     <link rel="icon" type="image/png" href="icono-signal.png">
     <link rel="manifest" href="manifest.json">
-
-    <!-- Boxicons for icons -->
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <style>
-        .player-container {
-            margin: 30px auto;
-            max-width: 600px;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            animation: fadeIn 1s ease-out;
-        }
-
-        .player-label {
-            color: var(--accent-primary);
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-
-        audio {
-            width: 100%;
-            height: 40px;
-            outline: none;
-            filter: invert(0.9) hue-rotate(180deg);
-            /* Simple dark mode tweak for standard audio player */
-        }
-
-        /* Language Switcher Styles - Flags */
-        .lang-switch {
-            display: flex;
-            align-items: center;
-            background: rgba(0, 0, 0, 0.4);
-            border-radius: 30px;
-            padding: 4px;
-            margin-left: 15px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            cursor: pointer;
-            position: relative;
-            height: 36px;
-            width: 74px;
-            transition: all 0.3s ease;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        .lang-option {
-            flex: 1;
-            text-align: center;
-            font-size: 1.2rem;
-            /* Larger for flags */
-            z-index: 2;
-            opacity: 0.5;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            line-height: 28px;
-            filter: grayscale(100%);
-            /* Flags grey when inactive */
-        }
-
-        .lang-option.active {
-            opacity: 1;
-            filter: grayscale(0%);
-            transform: scale(1.1);
-        }
-
-        .lang-bg {
-            position: absolute;
-            top: 3px;
-            left: 3px;
-            width: 34px;
-            height: 28px;
-            background: rgba(255, 255, 255, 0.15);
-            /* Subtle highlight behind active flag */
-            border-radius: 50%;
-            transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
-            z-index: 1;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        /* State for English */
-        .lang-switch.en-active .lang-bg {
-            transform: translateX(34px);
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Mobile Adjustments for Lang Switch */
-        @media (max-width: 768px) {
-            .header-cta {
-                display: none;
-                /* Hide CTA on mobile to fit lang switch if needed, or adjust flex */
-            }
-
-            .header-container {
-                gap: 10px;
-            }
-
-            .lang-switch {
-                margin-left: auto;
-                margin-right: 10px;
-            }
-        }
-
-        .hero-actions {
-            flex-direction: column;
-        }
-
-        .cta-section h2 {
-            font-size: 2.5rem;
-        }
-
-        /* --- Custom Player Styles --- */
-        .custom-player-wrapper {
-            background: rgba(20, 20, 35, 0.6);
-            backdrop-filter: blur(15px);
-            border: 1px solid rgba(0, 240, 255, 0.2);
-            border-radius: 20px;
-            padding: 20px 30px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            width: 100%;
-            max-width: 600px;
-            margin: 30px auto;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(0, 240, 255, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .custom-player-wrapper:hover {
-            border-color: rgba(0, 240, 255, 0.4);
-            box-shadow: 0 15px 50px rgba(0, 240, 255, 0.15);
-        }
-
-        /* Play Button */
-        .cp-play-btn {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            color: #000;
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
-            flex-shrink: 0;
-            position: relative;
-            z-index: 2;
-        }
-
-        .cp-play-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 30px rgba(0, 240, 255, 0.6);
-        }
-
-        .cp-play-btn:active {
-            transform: scale(0.95);
-        }
-
-        /* Waveform/Visualizer Mockup */
-        .cp-visualizer {
-            flex: 1;
-            display: flex;
-            align-items: flex-end;
-            /* Bars grow from bottom */
-            justify-content: space-between;
-            height: 30px;
-            gap: 3px;
-            opacity: 0.5;
-            transition: opacity 0.3s;
-        }
-
-        /* When playing, visualizer lights up */
-        .custom-player-wrapper.is-playing .cp-visualizer {
-            opacity: 1;
-        }
-
-        .cp-bar {
-            width: 4px;
-            background: var(--accent-primary);
-            border-radius: 2px;
-            height: 10%;
-            /* Default idle height */
-            animation: none;
-        }
-
-        .custom-player-wrapper.is-playing .cp-bar {
-            /* Base animation fallback overridden below */
-            animation: soundWave1 1.2s infinite ease-in-out;
-        }
-
-        /* Stagger animations for random look with variable heights */
-        .custom-player-wrapper.is-playing .cp-bar:nth-child(1) {
-            animation: soundWave1 1.2s infinite ease-in-out;
-        }
-
-        .custom-player-wrapper.is-playing .cp-bar:nth-child(2) {
-            animation: soundWave2 0.9s infinite ease-in-out 0.1s;
-        }
-
-        .custom-player-wrapper.is-playing .cp-bar:nth-child(3) {
-            animation: soundWave3 1.3s infinite ease-in-out 0.2s;
-        }
-
-        .custom-player-wrapper.is-playing .cp-bar:nth-child(4) {
-            animation: soundWave2 1.1s infinite ease-in-out 0.15s;
-        }
-
-        .custom-player-wrapper.is-playing .cp-bar:nth-child(5) {
-            animation: soundWave4 1.0s infinite ease-in-out 0.3s;
-        }
-
-        .custom-player-wrapper.is-playing .cp-bar:nth-child(6) {
-            animation: soundWave2 1.2s infinite ease-in-out 0.05s;
-        }
-
-        .custom-player-wrapper.is-playing .cp-bar:nth-child(7) {
-            animation: soundWave3 1.4s infinite ease-in-out 0.25s;
-        }
-
-        .custom-player-wrapper.is-playing .cp-bar:nth-child(8) {
-            animation: soundWave1 1.1s infinite ease-in-out 0.1s;
-        }
-
-        @keyframes soundWave1 {
-
-            0%,
-            100% {
-                height: 10%;
-                opacity: 0.5;
-            }
-
-            50% {
-                height: 100%;
-                opacity: 1;
-                box-shadow: 0 0 10px var(--accent-primary);
-            }
-        }
-
-        @keyframes soundWave2 {
-
-            0%,
-            100% {
-                height: 15%;
-                opacity: 0.5;
-            }
-
-            50% {
-                height: 60%;
-                opacity: 0.9;
-                box-shadow: 0 0 6px var(--accent-primary);
-            }
-        }
-
-        @keyframes soundWave3 {
-
-            0%,
-            100% {
-                height: 12%;
-                opacity: 0.5;
-            }
-
-            50% {
-                height: 85%;
-                opacity: 1;
-                box-shadow: 0 0 8px var(--accent-primary);
-            }
-        }
-
-        @keyframes soundWave4 {
-
-            0%,
-            100% {
-                height: 20%;
-                opacity: 0.6;
-            }
-
-            50% {
-                height: 40%;
-                opacity: 0.8;
-                box-shadow: 0 0 4px var(--accent-primary);
-            }
-        }
-
-        /* Track Info */
-        .cp-info {
-            position: absolute;
-            bottom: 5px;
-            left: 100px;
-            right: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            pointer-events: none;
-            /* Let clicks pass through */
-        }
-
-        .cp-status {
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: 700;
-            color: var(--accent-primary);
-            font-size: 0.65rem;
-            margin-bottom: 2px;
-        }
-
-        .cp-track-name {
-            color: #fff;
-            font-weight: 500;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 250px;
-        }
-
-        /* Volume Control (Mini) */
-        .cp-volume {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            pointer-events: auto;
-            /* Allow clicking the volume controls */
-        }
-
-        .cp-volume i {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-
-        .cp-volume i:hover {
-            color: #fff;
-        }
-
-        .cp-vol-slider {
-            width: 60px;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 2px;
-            appearance: none;
-            outline: none;
-            cursor: pointer;
-        }
-
-        .cp-vol-slider::-webkit-slider-thumb {
-            appearance: none;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #fff;
-            cursor: pointer;
-            transition: transform 0.1s;
-        }
-
-        .cp-vol-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.3);
-            background: var(--accent-primary);
-        }
-
-        /* Mobile Adjustments */
-        @media (max-width: 600px) {
-            .cp-visualizer {
-                display: none;
-            }
-
-            /* Hide complex visualizer on mobile */
-            .custom-player-wrapper {
-                padding: 15px 20px;
-                flex-direction: row;
-                justify-content: space-between;
-            }
-
-            .cp-info {
-                position: static;
-                text-align: left;
-                width: 100%;
-                max-width: none;
-                margin-left: 15px;
-            }
-
-            .cp-status {
-                display: block;
-            }
-
-            .cp-track-name {
-                max-width: 180px;
-            }
-
-            .cp-volume {
-                display: none;
-            }
-
-            /* Hide volume on mobile, rely on system */
-        }
-
-        /* Sleep Timer Styles */
-        .sleep-timer-container {
-            margin-top: 20px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-            gap: 8px !important;
-            flex-wrap: wrap !important;
-            background: rgba(0, 0, 0, 0.6) !important;
-            padding: 10px 15px !important;
-            border-radius: 20px !important;
-            border: 1px solid rgba(255, 255, 255, 0.2) !important;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5) !important;
-            position: relative !important;
-            z-index: 100 !important;
-            width: 100% !important;
-            max-width: 350px !important;
-        }
-
-        .timer-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #ccc;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .timer-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-            color: #fff;
-        }
-
-        .timer-btn.active {
-            background: var(--accent-primary);
-            color: #000;
-            border-color: var(--accent-primary);
-            font-weight: bold;
-        }
-
-        .timer-countdown {
-            font-size: 0.8rem;
-            color: var(--accent-primary);
-            font-weight: bold;
-            font-variant-numeric: tabular-nums;
-            min-width: 45px;
-            text-align: right;
-            margin-left: 5px;
-        }
-    </style>
+    <script src="signal.js" defer></script>
 </head>
 
 <body>
-    <div class="cursor-glow"></div>
+    <p class="aviso" data-i18n="banner_text"><strong>✨ FELIZ AÑO NUEVO 2027.</strong> Signal Radio te desea un año tranquilo, a tu ritmo y a tu manera. Gracias por escucharnos.</p>
 
-    <header id="main-header">
-        <div class="notification-banner">
-            <div class="banner-content">
-                <span class="banner-tag" style="background: var(--accent-primary); color: #000;"
-                    data-i18n="banner_tag">✨ FELIZ AÑO NUEVO 2027</span>
-                <span data-i18n="banner_text">
-                    Signal Radio te desea un año tranquilo, a tu ritmo y a tu manera. Gracias por escucharnos.
-                </span>
-            </div>
-        </div>
-        <div class="container header-container">
-            <div class="logo">
-                <!-- Año nuevo 2027: al terminar, volver a logo-4.png -->
-                <img src="logo-2027.png" alt="Signal Radio, feliz 2027" class="logo-img">
-            </div>
-
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="#about" data-i18n="nav_about">Quiénes somos</a></li>
-                    <li><a href="#services" data-i18n="nav_what_we_do">Qué hacemos</a></li>
-                    <li><a href="#values" data-i18n="nav_impact">Impacto</a></li>
-                    <li><a href="programacion" style="display: inline-flex; align-items: center;"><span
-                                data-i18n="nav_schedule_menu">Programación</span> <span
-                                style="background: #ff4757; color: white; font-size: 0.6rem; font-weight: bold; padding: 2px 6px; border-radius: 10px; margin-left: 8px; animation: bounce 2s infinite;">NUEVO</span></a>
-                    </li>
-                </ul>
+    <header class="cabecera cristal">
+        <div class="caja">
+            <!-- Año nuevo 2027: al terminar, volver a logo-4.png -->
+            <a class="logo" href="/"><img src="logo-2027.png" alt="Signal Radio, feliz 2027" width="590" height="330"></a>
+            <nav class="menu" id="menu">
+                <a href="#services" data-i18n="nav_what_we_do">Qué hacemos</a>
+                <a href="#about" data-i18n="nav_about">Quiénes somos</a>
+                <a href="#signal-spaces" data-i18n="nav_spaces">Para tu negocio</a>
+                <a href="programacion" data-i18n="nav_schedule">Programación</a>
             </nav>
-
-            <!-- Language Switcher -->
-            <div class="lang-switch" id="langSwitch" onclick="toggleLanguage()" aria-label="Cambiar idioma">
-                <div class="lang-bg"></div>
-                <div class="lang-option active" id="btn-es">🇪🇸</div>
-                <div class="lang-option" id="btn-en">🇺🇸</div>
-            </div>
-
-            <div class="header-cta">
-                <a href="#listen" class="btn btn-primary btn-sm" data-i18n="nav_listen">Escuchar ahora</a>
-            </div>
-
-            <button class="mobile-menu-btn" aria-label="Abrir menú" style="position: relative;">
-                <i class='bx bx-menu'></i>
-                <span class="menu-alert-badge"
-                    style="position: absolute; top: -5px; right: -5px; background: #ff4757; color: white; font-size: 0.5rem; font-weight: bold; padding: 2px 5px; border-radius: 10px; border: 2px solid #000; box-shadow: 0 0 5px rgba(255, 71, 87, 0.5);">1</span>
-            </button>
+            <button class="idioma" id="idioma" type="button" lang="en">English</button>
+            <button class="boton" type="button" data-escuchar data-i18n="nav_listen">Escuchar ahora</button>
+            <button class="abrir-menu" id="abrir-menu" type="button" aria-expanded="false" aria-controls="menu" data-i18n="menu">Menú</button>
         </div>
     </header>
 
     <main>
-        <!-- Hero Section -->
-        <section id="hero" class="hero-section">
-            <div class="hero-bg">
-                <img src="hero-bg.png" alt="Ondas digitales fondo">
-                <div class="overlay"></div>
-            </div>
-            <div class="container hero-content">
-                <div class="signal-indicator">
-                    <span class="dot"></span> <span data-i18n="hero_live">EN VIVO</span>
-                </div>
-                <h2 class="main-title">Signal <span class="text-gradient">Radio</span></h2>
-                <p class="subtitle" data-i18n="hero_subtitle">La primera señal abierta neuro-amigable y neuro-inclusiva
-                    de origen hispanohablante para el mundo. Con el respaldo de 11 años de trayectoria de Asperger
-                    para Asperger®, usamos la música global y nuestra voz neurodivergente como puente para la
-                    convivencia y la inclusión laboral de toda la diversidad cognitiva.</p>
+        <section class="entrada">
+            <img class="ondas" src="hero-ondas.jpg" alt="" width="1024" height="1024">
+            <div class="caja">
+                <h1>Signal <span class="degradado">Radio</span></h1>
+                <p class="lema" data-i18n="hero_title">Música para el enfoque. Voces para la conexión.</p>
 
-                <!-- Opcion 1: Audio Tag (Restored) -->
-                <div class="player-container" id="listen">
-
-
-
-
-                    <div class="player-status"
-                        style="color: var(--accent-primary); font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 5px;">
-                        <span class="dot"
-                            style="display: inline-block; width: 8px; height: 8px; background: var(--accent-primary); border-radius: 50%; margin-right: 5px; box-shadow: 0 0 5px var(--accent-primary);"></span>
-                        <span data-i18n="hero_live">EN LÍNEA</span>
-                    </div>
-
-                    <!-- Custom Audio Player Interface -->
-                    <div class="custom-player-wrapper" id="customPlayer">
-                        <button class="cp-play-btn" id="cpPlayBtn" aria-label="Reproducir/Pausar">
-                            <i class='bx bx-play'></i>
-                        </button>
-
-                        <div class="cp-visualizer" id="cpVisualizer">
-                            <div class="cp-bar"></div>
-                            <div class="cp-bar"></div>
-                            <div class="cp-bar"></div>
-                            <div class="cp-bar"></div>
-                            <div class="cp-bar"></div>
-                            <div class="cp-bar"></div>
-                            <div class="cp-bar"></div>
-                            <div class="cp-bar"></div>
+                <div class="receptor cristal" id="listen">
+                    <div class="mandos">
+                <button class="tocar" type="button" aria-label="Escuchar">
+                    <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l16 9-16 9z"/></svg>
+                    <svg class="pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>
+                </button>
+                        <div class="emision">
+                            <strong data-i18n="open_signal">Signal Radio, señal abierta</strong>
+                            <span class="estado suave" role="status">Listo para escuchar</span>
                         </div>
-
-                        <div class="cp-info">
-                            <div class="cp-text">
-                                <span class="cp-status" id="cpStatus">Listo para escuchar</span>
-                                <div class="cp-track-name">Señal Abierta</div>
-                            </div>
-                            <div class="cp-volume">
-                                <i class='bx bx-volume-full' id="cpVolIcon"></i>
-                                <input type="range" class="cp-vol-slider" id="cpVolSlider" min="0" max="1" step="0.05"
-                                    value="1" aria-label="Volumen">
+                        <div class="ajustes">
+                            <label><span data-i18n="volume">Volumen</span><input type="range" id="volumen" min="0" max="1" step="0.05" value="1"></label>
+                            <div class="dormir">
+                                <label for="dormir" data-i18n="sleep">Apagar en</label>
+                                <select id="dormir">
+                                    <option value="0" data-i18n="sleep_off">Nunca</option>
+                                    <option value="15">15 min</option>
+                                    <option value="30">30 min</option>
+                                    <option value="60">60 min</option>
+                                </select>
+                                <output id="queda" for="dormir"></output>
                             </div>
                         </div>
                     </div>
-
-                    <audio id="mainRadio" preload="metadata" style="display: none;">
-                        <source src="https://signalradio.aspergerparaasperger.org/listen/signal_radio/radio.mp3"
-                            type="audio/mpeg">
-                        Tu navegador no soporta el elemento de audio.
-                    </audio>
-
-                    <!-- Sleep Timer -->
-                    <div class="sleep-timer-container">
-                        <i class='bx bx-moon' style="color: var(--text-muted); font-size: 1.1rem;"
-                            title="Temporizador de Sueño"></i>
-                        <span style="font-size: 0.75rem; color: var(--text-muted); margin-right: 5px;"
-                            data-i18n="sleep_timer_label">Dormir:</span>
-                        <button class="timer-btn" onclick="setSleepTimer(15, this)">15m</button>
-                        <button class="timer-btn" onclick="setSleepTimer(30, this)">30m</button>
-                        <button class="timer-btn" onclick="setSleepTimer(60, this)">60m</button>
-                        <button class="timer-btn" id="timer-off-btn" onclick="setSleepTimer(0, this)"
-                            style="display: none; background: rgba(255, 71, 87, 0.2); color: #ff4757; border-color: rgba(255, 71, 87, 0.5);"
-                            data-i18n="timer_off">Off</button>
-                        <span id="timer-countdown" class="timer-countdown"></span>
-                    </div>
-
-                    <p data-i18n="player_note" class="player-note"
-                        style="margin-top: 15px; font-size: 0.85rem; opacity: 0.9; text-align: center; color: var(--text-color);">
-                    </p>
-                </div>
-
-
-
-
-                <!-- NEWS TICKER (Standard Position) -->
-                <div class="news-ticker-container">
-                    <div class="ticker-wrapper">
-                        <div class="ticker-item" data-i18n="ticker_item_1">✨ Conectamos capacidades con oportunidades.
-                            <a href="https://autenticamentecapaces.work" target="_blank">Visita nuestro ecosistema de
-                                inclusión</a>
+                    <div class="dial">
+                        <div class="dial-cabeza">
+                            <p data-i18n="today">Hoy en Signal, en tu hora local</p>
+                            <p id="siguiente"></p>
                         </div>
-                        <div class="ticker-item" data-i18n="ticker_item_2">🛒 Promovemos el talento con diversidad
-                            cognitiva. <a href="https://tienda.aspergerparaasperger.org" target="_blank">Visita la
-                                Tienda</a>
+                        <div class="escala" id="escala">
+                            <ol class="programas" id="programas"></ol>
+                            <div class="regla" aria-hidden="true"></div>
+                            <div class="aguja" id="aguja" aria-hidden="true"></div>
+                            <div class="horas" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
                         </div>
-                        <div class="ticker-item" data-i18n="ticker_item_3">🎙️ Signal Radio: Tu espacio de enfoque y
-                            conexión.</div>
                     </div>
                 </div>
 
-                <div class="hero-actions" style="margin-top: 30px;">
-                    <!-- Removed Play Button since player is active -->
-                    <button class="btn btn-secondary btn-lg" onclick="openOnboarding()">
-                        <i class='bx bx-info-circle'></i> <span data-i18n="btn_how_it_works">Cómo funciona</span>
-                    </button>
-                </div>
-
-                <!-- App Store Badges -->
-                <div class="app-store-badges"
-                    style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 25px; flex-wrap: wrap;">
-                    <a href="https://apps.apple.com/app/signal-radio/id6758902221" target="_blank"
-                        style="display: inline-block; cursor: pointer; transition: transform 0.2s ease, opacity 0.2s ease; opacity: 0.9; position: relative;"
-                        onmouseover="this.style.transform='scale(1.05)'; this.style.opacity='1'"
-                        onmouseout="this.style.transform='scale(1)'; this.style.opacity='0.9'">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="140" height="42" viewBox="0 0 140 42">
-                            <rect width="140" height="42" rx="7" fill="#000" stroke="#A6A6A6" stroke-width="1" />
-                            <text x="43" y="14" fill="#fff" font-family="Arial, sans-serif" font-size="7"
-                                letter-spacing="0.5">Download on the</text>
-                            <text x="43" y="29" fill="#fff" font-family="Arial, sans-serif" font-size="16"
-                                font-weight="600">App Store</text>
-                            <g transform="translate(12, 7) scale(0.6)">
-                                <path fill="#fff"
-                                    d="M24.769 20.3a5.904 5.904 0 0 1 2.816-4.949 6.04 6.04 0 0 0-4.764-2.578c-2.006-.211-3.954 1.2-4.976 1.2-1.04 0-2.613-1.181-4.306-1.148a6.343 6.343 0 0 0-5.334 3.257c-2.3 3.987-.587 9.854 1.621 13.084 1.104 1.582 2.393 3.351 4.084 3.29 1.652-.067 2.271-1.058 4.267-1.058 1.978 0 2.558 1.058 4.284 1.02 1.773-.03 2.892-1.592 3.956-3.192a13.222 13.222 0 0 0 1.804-3.668 5.702 5.702 0 0 1-3.452-5.258zM21.535 10.543a5.804 5.804 0 0 0 1.328-4.157 5.906 5.906 0 0 0-3.823 1.978 5.527 5.527 0 0 0-1.362 4.003 4.882 4.882 0 0 0 3.857-1.824z" />
-                            </g>
-                        </svg>
-                    </a>
-                    <a href="https://play.google.com/store/apps/details?id=org.aspergerparaasperger.and6974f562d6ecc"
-                        target="_blank"
-                        style="display: inline-block; cursor: pointer; transition: transform 0.2s ease, opacity 0.2s ease; opacity: 0.9; position: relative;"
-                        onmouseover="this.style.transform='scale(1.05)'; this.style.opacity='1'"
-                        onmouseout="this.style.transform='scale(1)'; this.style.opacity='0.9'">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="157" height="42" viewBox="0 0 157 42">
-                            <rect width="157" height="42" rx="7" fill="#000" stroke="#A6A6A6" stroke-width="1" />
-                            <text x="55" y="14" fill="#fff" font-family="Arial, sans-serif" font-size="7"
-                                letter-spacing="0.5">GET IT ON</text>
-                            <text x="55" y="29" fill="#fff" font-family="Arial, sans-serif" font-size="15"
-                                font-weight="600">Google Play</text>
-                            <g transform="translate(13, 9)">
-                                <defs>
-                                    <linearGradient id="gp1" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0%" stop-color="#00C3FF" />
-                                        <stop offset="100%" stop-color="#1B6EF3" />
-                                    </linearGradient>
-                                    <linearGradient id="gp2" x1="0" y1="0" x2="1" y2="0">
-                                        <stop offset="0%" stop-color="#00F076" />
-                                        <stop offset="100%" stop-color="#00D2FF" />
-                                    </linearGradient>
-                                    <linearGradient id="gp3" x1="0" y1="1" x2="1" y2="0">
-                                        <stop offset="0%" stop-color="#FF3A44" />
-                                        <stop offset="100%" stop-color="#FFE000" />
-                                    </linearGradient>
-                                    <linearGradient id="gp4" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#FF3A44" />
-                                        <stop offset="100%" stop-color="#C31162" />
-                                    </linearGradient>
-                                </defs>
-                                <path fill="url(#gp1)"
-                                    d="M1 1.5 L1 22.5 C1 23.3 1.7 24 2.5 24 L2.5 24 L14 12.75 L2.5 0 C1.7 0 1 0.7 1 1.5Z" />
-                                <path fill="url(#gp2)" d="M2.5 0 L14 12.75 L19 7.75 L5.5 0 C4.5 -0.6 3.4 -0.3 2.5 0Z" />
-                                <path fill="url(#gp3)"
-                                    d="M2.5 24 L14 12.75 L19 17.25 L5.5 24.5 C4.5 25.1 3.4 24.6 2.5 24Z" />
-                                <path fill="url(#gp4)"
-                                    d="M19 7.75 L14 12.75 L19 17.25 L22 15.5 C23 14.9 23 10.6 22 10 L19 7.75Z" />
-                            </g>
-                        </svg>
-                    </a>
-                </div>
-
-                <p style="margin-top: 15px; font-size: 0.8rem; color: #a0a0b0;">
-                    <span data-i18n="app_fallback_text">¿No puedes descargar la app? Accede a la</span>
-                    <a href="https://app.signalradio.club" target="_blank"
-                        style="color: var(--accent-primary); text-decoration: underline;"
-                        data-i18n="app_fallback_link">versión móvil aquí</a>.
-                </p>
-            </div>
-            <div class="scroll-down">
-                <i class='bx bx-chevron-down'></i>
-            </div>
-        </section>
-
-
-        <!-- Quiénes somos -->
-        <section id="about" class="section">
-            <div class="container about-container">
-                <div class="about-text reveal">
-                    <h2 class="section-title"><span data-i18n="about_title">Quiénes</span> <span class="text-highlight"
-                            data-i18n="about_highlight">Somos</span></h2>
-                    <p class="lead-text" data-i18n="about_lead">
-                        Iniciativa de inclusión laboral <strong class="text-cyan">Asperger para Asperger®</strong>.
-                    </p>
-                    <p data-i18n="about_desc">
-                        Signal Radio es la señal pionera de Asperger para Asperger® hacia el mundo. Somos el primer
-                        escenario sonoro diseñado para todos donde el talento neurodivergente hispano lidera una
-                        programación musical global. Con el respaldo de 11 años de trayectoria de Asperger para
-                        Asperger®, derribamos barreras para la convivencia e inclusión laboral de toda la diversidad
-                        cognitiva.
-                    </p>
-                </div>
-                <div class="about-visual reveal">
-                    <div class="pulse-circle">
-                        <img src="logo-signal-v2.png" alt="Signal" class="floating-icon">
+                <div class="presentacion">
+                    <div>
+                        <div class="acciones">
+                            <a class="boton linea" href="https://apps.apple.com/app/signal-radio/id6758902221">App Store</a>
+                            <a class="boton linea" href="https://play.google.com/store/apps/details?id=org.aspergerparaasperger.and6974f562d6ecc">Google Play</a>
+                            <button class="boton linea" type="button" data-abre="como" data-i18n="how">Cómo funciona</button>
+                        </div>
+                        <p class="nota" data-i18n="app_text">¿No puedes descargar la app? Usa la <a href="https://app.signalradio.club">versión móvil</a>.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Qué hacemos -->
-        <section id="services" class="section bg-darker">
-            <div class="container">
-                <h2 class="section-title text-center"><span data-i18n="services_title">Nuestra</span> <span
-                        class="text-highlight" data-i18n="services_highlight">Señal</span></h2>
-                <div class="grid-cards">
-                    <div class="card reveal">
-                        <div class="card-icon"><i class='bx bx-broadcast'></i></div>
-                        <h3 data-i18n="card1_title">Radio Online</h3>
-                        <p data-i18n="card1_desc">Un ecosistema sonoro diseñado para tu mente: <strong>Música
-                                instrumental para el enfoque</strong> y <strong>voces neurodivergentes para la
-                                conexión</strong>. El equilibrio perfecto entre productividad y compañía.</p>
-                    </div>
-
-                    <!-- Card 2: Empleo/Talento (Action Card) -->
-                    <a href="https://autenticamentecapaces.work" target="_blank" class="card action-card reveal">
-                        <div class="card-icon"><i class='bx bx-briefcase'></i></div>
-                        <h3 data-i18n="card2_title">Ecosistema de Talento</h3>
-                        <p data-i18n="card2_desc">Un puente entre el potencial del espectro autista, toda la diversidad
-                            cognitiva y oportunidades reales de
-                            desarrollo.</p>
-                        <div class="card-cta" data-i18n="card2_cta">Explorar Ecosistema <i
-                                class='bx bx-right-arrow-alt'></i>
-                        </div>
-                    </a>
-
-                    <!-- Card 3: Tienda (Action Card) -->
-                    <a href="https://tienda.aspergerparaasperger.org" target="_blank" class="card action-card reveal">
-                        <div class="card-icon"><i class='bx bx-store'></i></div>
-                        <h3 data-i18n="card3_title">Talento y Diversidad</h3>
-                        <p data-i18n="card3_desc">Una plataforma donde se promociona el talento con diversidad
-                            cognitiva. Apoya a los creadores.</p>
-                        <div class="card-cta" data-i18n="card3_cta">Ver Talento <i class='bx bx-right-arrow-alt'></i>
-                        </div>
-                    </a>
-                    <div class="card highlight-card reveal"
-                        style="position: relative; overflow: hidden; border: 1px solid var(--accent-secondary);">
-                        <div
-                            style="position: absolute; top: 0; right: 0; background: var(--accent-secondary); color: #000; font-size: 0.6rem; font-weight: 800; padding: 4px 12px; border-bottom-left-radius: 12px;">
-                            NUEVO</div>
-                        <div class="card-icon"><i class='bx bx-microphone'></i></div>
-                        <h3 data-i18n="card4_title">Voces de la comunidad</h3>
-                        <p data-i18n="card4_desc">Un escenario global para visibilizar historias, compartir
-                            conocimientos y
-                            celebrar el valor de pensar diferente.</p>
-                    </div>
-                </div>
+        <section class="seccion" id="services">
+            <div class="caja centro">
+                <h2 data-i18n="services_title">Nuestra <span class="acento">señal</span></h2>
+                <ul class="tarjetas">
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13v8M8.5 21h7M8 16a5.5 5.5 0 1 1 8 0M5 18.500a9 9 0 1 1 14 0"/><circle cx="12" cy="12" r="1"/></svg>
+                        <h3 data-i18n="card1_title">Radio en línea</h3>
+                        <p data-i18n="card1_desc">Un ecosistema sonoro diseñado para tu mente: música instrumental para el enfoque y voces con diversidad cognitiva para la conexión.</p>
+                        <a class="enlace" href="programacion" data-i18n="card1_cta">Ver la programación</a>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.500"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12.500h18"/></svg>
+                        <h3 data-i18n="card2_title">Ecosistema de talento</h3>
+                        <p data-i18n="card2_desc">Un puente entre el potencial neurodivergente y oportunidades reales de desarrollo.</p>
+                        <a class="enlace" href="https://autenticamentecapaces.work" data-i18n="card2_cta">Explorar el ecosistema</a>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-5h4v5"/></svg>
+                        <h3 data-i18n="card3_title">Talento y diversidad</h3>
+                        <p data-i18n="card3_desc">Una plataforma donde se promociona la diversidad cognitiva. Apoya a los creadores.</p>
+                        <a class="enlace" href="https://tienda.aspergerparaasperger.org" data-i18n="card3_cta">Ver el talento</a>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M9 21h6"/></svg>
+                        <h3 data-i18n="card4_title">Voces neurodivergentes</h3>
+                        <p data-i18n="card4_desc">Un escenario global para visibilizar historias, compartir conocimientos y celebrar el valor de pensar diferente.</p>
+                        <a class="enlace" href="voz-de-la-comunidad.html" data-i18n="card4_cta">Grabar un mensaje de voz</a>
+                    </li>
+                </ul>
             </div>
         </section>
 
-        <!-- Impacto / Valores -->
-        <section id="values" class="section">
-            <div class="container">
-                <h2 class="section-title text-center"><span data-i18n="values_title">Impacto y</span> <span
-                        class="text-highlight" data-i18n="values_highlight">Valores</span></h2>
-                <div class="values-grid">
-                    <div class="value-item reveal">
-                        <span class="value-number">01</span>
-                        <h3 data-i18n="value1_title">Inclusión</h3>
-                        <p data-i18n="value1_desc">Sin barreras.</p>
+        <section class="seccion" id="about">
+            <div class="caja">
+                <div class="dos">
+                    <div>
+                        <h2 data-i18n="about_title">Quiénes <span class="acento">somos</span></h2>
+                        <p data-i18n="about_desc">Signal Radio es la señal pionera de Asperger para Asperger® hacia el mundo. Somos el primer escenario sonoro diseñado para todos donde la diversidad cognitiva hispana lidera una programación musical global.</p>
+                        <p class="suave" data-i18n="hero_subtitle">La primera señal abierta neuro-amigable y neuro-inclusiva de origen hispanohablante para el mundo. Con el respaldo de 11 años de trayectoria de Asperger para Asperger®, usamos la música global y nuestra voz neurodivergente como puente para la convivencia y la inclusión laboral de toda la diversidad cognitiva.</p>
                     </div>
-                    <div class="value-item reveal">
-                        <span class="value-number">02</span>
-                        <h3 data-i18n="value2_title">Autenticidad</h3>
-                        <p data-i18n="value2_desc">Voces reales y auténticas.</p>
-                    </div>
-                    <div class="value-item reveal">
-                        <span class="value-number">03</span>
-                        <h3 data-i18n="value3_title">Comunidad</h3>
-                        <p data-i18n="value3_desc">Red de apoyo y crecimiento mutuo.</p>
-                    </div>
-                    <div class="value-item reveal">
-                        <span class="value-number">04</span>
-                        <h3 data-i18n="value4_title">Innovación</h3>
-                        <p data-i18n="value4_desc">Mirando siempre hacia el futuro.</p>
-                    </div>
+                    <img class="marca" src="logo-signal-v2.png" alt="" width="1080" height="1080" loading="lazy">
                 </div>
+                <ul class="valores" id="values">
+                    <li><h3 data-i18n="value1_title">Inclusión</h3><p data-i18n="value1_desc">Sin barreras.</p></li>
+                    <li><h3 data-i18n="value2_title">Autenticidad</h3><p data-i18n="value2_desc">Voces reales y auténticas.</p></li>
+                    <li><h3 data-i18n="value3_title">Comunidad</h3><p data-i18n="value3_desc">Red de apoyo y crecimiento mutuo.</p></li>
+                    <li><h3 data-i18n="value4_title">Innovación</h3><p data-i18n="value4_desc">Mirando siempre hacia el futuro.</p></li>
+                </ul>
             </div>
         </section>
 
-        <!-- Trust Badges Section -->
-        <section class="trust-container reveal"
-            style="padding: 40px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
-            <div class="container text-center">
-                <p style="color: var(--text-muted); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 25px;"
-                    data-i18n="trust_label">RECONOCIMIENTOS Y ESTÁNDARES</p>
-                <div style="display: flex; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap;">
-                    <img src="logo-neuro-amigable.png" alt="Sello Neuro-Amigable"
-                        style="height: 70px; filter: grayscale(100%); opacity: 0.7; transition: all 0.3s;"
-                        onmouseover="this.style.filter='grayscale(0%)'; this.style.opacity='1'"
-                        onmouseout="this.style.filter='grayscale(100%)'; this.style.opacity='0.7'">
-                    <div
-                        style="width: 1px; height: 50px; background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.2), transparent);">
-                    </div>
-                    <img src="sello-english.png" alt="Global Neuro-Inclusive Seal"
-                        style="height: 70px; filter: grayscale(100%); opacity: 0.7; transition: all 0.3s;"
-                        onmouseover="this.style.filter='grayscale(0%)'; this.style.opacity='1'"
-                        onmouseout="this.style.filter='grayscale(100%)'; this.style.opacity='0.7'">
+        <section class="seccion espacio" id="signal-spaces">
+            <div class="caja dos">
+                <div>
+                    <h2 data-i18n="spaces_title">Signal en tu <span class="acento">espacio</span></h2>
+                    <p data-i18n="spaces_lead">¿Tienes un café, hotel u oficina?</p>
+                    <p data-i18n="spaces_desc">Convierte tu negocio en un espacio neuro-inclusivo. Nuestra programación musical está curada para favorecer la calma, la concentración y el bienestar de tus clientes y colaboradores, mientras apoyas una causa global.</p>
+                    <ul>
+                        <li data-i18n="benefit1">Ambiente sonoro sin estridencias.</li>
+                        <li data-i18n="benefit2">Ideal para el trabajo profundo y las conversaciones.</li>
+                        <li data-i18n="benefit3">Instrumental y voz, para el enfoque sin aislamiento.</li>
+                        <li data-i18n="benefit4">Distintivo digital de «Marca Inclusiva».</li>
+                    </ul>
+                    <a class="boton" id="certificar" href="https://lp.aspergerparaasperger.org/22wd5h94" data-i18n="btn_certify">Certifica tu espacio gratis</a>
                 </div>
-
-                <!-- New Ecosystem Section -->
-                <div style="margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 40px;">
-                    <p style="color: var(--text-muted); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 30px;"
-                        data-i18n="ecosystem_label">ECOSISTEMA DE SOLUCIONES</p>
-
-                    <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
-                        <!-- Auténticamente Capaces -->
-                        <div style="display: flex; flex-direction: column; align-items: center; max-width: 150px;">
-                            <img src="logo-autenticamente.png" alt="Auténticamente Capaces"
-                                style="height: 50px; object-fit: contain; margin-bottom: 15px; filter: grayscale(100%) brightness(1.2); opacity: 0.8; transition: all 0.3s;"
-                                onmouseover="this.style.filter='grayscale(0%) brightness(1)'; this.style.opacity='1'"
-                                onmouseout="this.style.filter='grayscale(100%) brightness(1.2)'; this.style.opacity='0.8'">
-                            <p style="font-size: 0.8rem; color: var(--text-color); font-weight: 500; text-align: center;"
-                                data-i18n="desc_autenticamente">Bolsa de Empleo</p>
-                        </div>
-
-                        <!-- Escudo Seguro -->
-                        <div style="display: flex; flex-direction: column; align-items: center; max-width: 150px;">
-                            <img src="logo-escudo-seguro.png" alt="Escudo Seguro"
-                                style="height: 50px; object-fit: contain; margin-bottom: 15px; filter: grayscale(100%) brightness(1.2); opacity: 0.8; transition: all 0.3s;"
-                                onmouseover="this.style.filter='grayscale(0%) brightness(1)'; this.style.opacity='1'"
-                                onmouseout="this.style.filter='grayscale(100%) brightness(1.2)'; this.style.opacity='0.8'">
-                            <p style="font-size: 0.8rem; color: var(--text-color); font-weight: 500; text-align: center;"
-                                data-i18n="desc_escudo">App de IA</p>
-                        </div>
-
-                        <!-- Tienda -->
-                        <div style="display: flex; flex-direction: column; align-items: center; max-width: 150px;">
-                            <img src="logo-tienda.png" alt="La Tienda"
-                                style="height: 50px; object-fit: contain; margin-bottom: 15px; filter: grayscale(100%) brightness(1.2); opacity: 0.8; transition: all 0.3s;"
-                                onmouseover="this.style.filter='grayscale(0%) brightness(1)'; this.style.opacity='1'"
-                                onmouseout="this.style.filter='grayscale(100%) brightness(1.2)'; this.style.opacity='0.8'">
-                            <p style="font-size: 0.8rem; color: var(--text-color); font-weight: 500; text-align: center;"
-                                data-i18n="desc_tienda">Tienda con Propósito</p>
-                        </div>
-
-                        <!-- Revista -->
-                        <div style="display: flex; flex-direction: column; align-items: center; max-width: 150px;">
-                            <img src="logo-revista.png" alt="La Revista"
-                                style="height: 50px; object-fit: contain; margin-bottom: 15px; filter: grayscale(100%) brightness(1.2); opacity: 0.8; transition: all 0.3s;"
-                                onmouseover="this.style.filter='grayscale(0%) brightness(1)'; this.style.opacity='1'"
-                                onmouseout="this.style.filter='grayscale(100%) brightness(1.2)'; this.style.opacity='0.8'">
-                            <p style="font-size: 0.8rem; color: var(--text-color); font-weight: 500; text-align: center;"
-                                data-i18n="desc_revista">Revista Tech</p>
-                        </div>
-
-
+                <figure>
+                    <div class="adhesivo">
+                        <strong data-i18n="badge_header">AQUÍ SUENA</strong>
+                        <img id="sello" src="logo-neuro-amigable.png" alt="Sello Neuro-Amigable" width="500" height="500" loading="lazy">
+                        <strong data-i18n="badge_zone">ZONA NEURO-AMIGABLE</strong>
+                        <small data-i18n="badge_verified">Espacio inclusivo certificado</small>
+                        <small>signalradio.club</small>
                     </div>
-                </div>
+                    <figcaption data-i18n="badge_caption">Ejemplo de adhesivo para la puerta</figcaption>
+                </figure>
             </div>
         </section>
 
-        <!-- Signal Spaces (B2B / Viralization) -->
-        <section id="signal-spaces" class="section bg-darker">
-            <div class="container">
-                <div class="spaces-content">
-                    <div class="spaces-text reveal">
-                        <h2 class="section-title"><span data-i18n="spaces_title">Signal en tu</span> <span
-                                class="text-highlight" data-i18n="spaces_highlight">Espacio</span></h2>
-                        <p class="lead-text" style="color: #fff;" data-i18n="spaces_lead">
-                            ¿Tienes un Café, Hotel u Oficina?
-                        </p>
-                        <p data-i18n="spaces_desc">
-                            Convierte tu negocio en un <strong>Espacio Neuro-Inclusivo</strong>.
-                            Nuestra programación musical está curada para favorecer la <strong>calma, la concentración y
-                                el bienestar</strong>,
-                            creando la atmósfera perfecta para tus clientes y colaboradores mientras apoyas una causa
-                            global.
-                        </p>
-                        <ul class="spaces-benefits">
-                            <li data-i18n="benefit1"><i class='bx bx-check-circle'></i> Ambiente sonoro sin
-                                estridencias.</li>
-                            <li data-i18n="benefit2"><i class='bx bx-check-circle'></i> Ideal para el "Deep Work" y
-                                conversaciones.</li>
-                            <li data-i18n="benefit_eq"><i class='bx bx-equalizer'></i> Fusión de instrumental/voz para
-                                el enfoque sin aislamiento.</li>
-                            <li data-i18n="benefit3"><i class='bx bx-check-circle'></i> Distintivo digital de "Marca
-                                Inclusiva".</li>
-                        </ul>
-                        <br>
-                        <a href="https://lp.aspergerparaasperger.org/22wd5h94" id="btn-signal-space"
-                            class="btn btn-outline btn-lg" target="_blank">
-                            <i class='bx bx-check-shield'></i> <span data-i18n="btn_certify">Certifica tu Espacio
-                                Gratis</span>
-                        </a>
-
-                    </div>
-                    <div class="spaces-badge reveal">
-                        <div class="badge-card">
-                            <div class="badge-header" data-i18n="badge_header">AQUÍ SUENA</div>
-                            <div class="badge-logo">
-                                <img src="logo-neuro-amigable.png" alt="Neuro Amigable" id="badge-logo-img">
-                            </div>
-                            <div class="badge-footer" data-i18n="badge_zone">ZONA NEURO-AMIGABLE</div>
-                            <div class="badge-verified"
-                                style="font-size: 0.6rem; color: #a0a0b0; letter-spacing: 1px; margin-top: 5px; text-transform: uppercase;"
-                                data-i18n="badge_verified">
-                                ESPACIO INCLUSIVO CERTIFICADO</div>
-                            <div class="badge-url">signalradio.club</div>
-                            <div class="badge-sub">
-                                <span data-i18n="badge_initiative">Una iniciativa de:</span>
-                                <img src="logo.png" alt="Asperger para Asperger">
-                            </div>
-                        </div>
-                        <p class="badge-caption" data-i18n="badge_caption">Ejemplo de Sticker para puerta</p>
+        <section class="seccion comunidad" id="community">
+            <div class="caja">
+                <div class="centro">
+                    <h2 data-i18n="cta_title">Sintoniza el <span class="degradado">futuro</span></h2>
+                    <p data-i18n="cta_desc">Forma parte de una comunidad que valora el talento por lo que es.</p>
+                    <div class="acciones">
+                        <a class="boton" href="https://comunidad.aspergerparaasperger.org/invitation?code=9J8594" data-i18n="cta_join">Unirme a la comunidad</a>
+                        <a class="boton linea" href="https://www.aspergerparaasperger.org/" data-i18n="cta_more">Más soluciones</a>
                     </div>
                 </div>
+                <ul class="tarjetas">
+                    <li>
+                        <h3 data-i18n="voice_title">Tu voz, nuestra señal</h3>
+                        <p data-i18n="voice_desc">Deja un mensaje de voz con tu vivencia en la comunidad y tu visión sobre la aceptación de la diversidad cognitiva. Tu voz importa.</p>
+                        <a class="enlace" href="voz-de-la-comunidad.html" data-i18n="voice_btn">Grabar un mensaje de voz</a>
+                    </li>
+                    <li>
+                        <h3 data-i18n="espectro_title">¿Te gusta lo que suena? Recibe El Espectro Semanal</h3>
+                        <p data-i18n="espectro_desc">El boletín gratuito de Asperger para Asperger: novedades de Signal Radio y de la comunidad, guías prácticas y el stand de la semana. Cada fin de semana en tu correo.</p>
+                        <a class="enlace" href="https://lp.aspergerparaasperger.org/22y6bbul?origen=signal" data-i18n="espectro_btn">Suscribirme gratis</a>
+                    </li>
+                </ul>
             </div>
         </section>
 
-        <!-- Call to Action -->
-        <section id="community" class="section cta-section">
-            <div class="background-waves"></div>
-            <div class="container text-center">
-                <h2><span data-i18n="cta_title">Sintoniza el</span> <span class="text-gradient"
-                        data-i18n="cta_highlight">Futuro</span></h2>
-                <p data-i18n="cta_desc">Forma parte de una comunidad que valora el talento por lo que es.</p>
-                <div class="cta-buttons">
-                    <a href="https://comunidad.aspergerparaasperger.org/invitation?code=9J8594" target="_blank"
-                        class="btn btn-primary btn-lg" data-i18n="cta_join">Unirse a la Comunidad</a>
-                    <a href="https://www.aspergerparaasperger.org/" target="_blank" class="btn btn-outline btn-lg"
-                        data-i18n="cta_more">Más
-                        Soluciones</a>
-                </div>
-
-                <!-- El Espectro Semanal -->
-                <div style="margin: 40px auto 0; max-width: 800px; padding: 28px; border-radius: 20px; background: rgba(255,255,255,0.04); border: 1px solid var(--accent-primary); text-align: center;">
-                    <h3 style="color: #fff; font-size: 1.4rem; margin-bottom: 8px;" data-i18n="espectro_title">📬 ¿Te gusta lo que suena? Recibe El Espectro Semanal</h3>
-                    <p style="color: #a0a0b0; margin: 0 auto 20px; max-width: 600px; font-size: 0.95rem;" data-i18n="espectro_desc">El boletín gratuito de Asperger para Asperger: novedades de Signal Radio y de la comunidad, guías prácticas y el stand de la semana. Cada fin de semana en tu correo.</p>
-                    <a href="https://lp.aspergerparaasperger.org/22y6bbul?origen=signal" target="_blank" rel="noopener" class="btn btn-primary btn-lg" style="border-radius: 50px;" data-i18n="espectro_btn">Suscribirme gratis</a>
-                </div>
-
-                <!-- Feedspace Voice Widget -->
-                <div
-                    style="margin-top: 50px; background: rgba(255,255,255,0.03); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); max-width: 800px; margin-left: auto; margin-right: auto;">
-                    <h3 style="color: #fff; font-size: 1.5rem; margin-bottom: 10px;" data-i18n="voice_msg_title">Déjanos
-                        tu Mensaje de Voz</h3>
-                    <p style="color: #a0a0b0; margin-bottom: 25px; font-size: 0.95rem; max-width: 600px; margin-left: auto; margin-right: auto;"
-                        data-i18n="voice_msg_desc">Tu testimonio inspira. Comparte tu experiencia para que sea escuchada
-                        en Signal Radio.</p>
-
-                    <div style="text-align: center;">
-                        <a href="voz-de-la-comunidad.html" target="_blank" class="btn btn-outline btn-lg"
-                            style="border-radius: 50px; padding: 15px 30px;">
-                            <i class='bx bx-microphone'
-                                style="font-size: 1.2rem; vertical-align: middle; margin-right: 5px;"></i> <span
-                                data-i18n="btn_record_voice">Grabar Mensaje de Voz</span>
-                        </a>
-                    </div>
-                </div>
-
-
+        <section class="aliados">
+            <div class="caja">
+                <h2 data-i18n="ecosystem">Ecosistema y reconocimientos</h2>
+                <ul>
+                    <li><img src="logo-autenticamente.png" alt="Auténticamente Capaces" loading="lazy"><p data-i18n="desc_autenticamente">Bolsa de empleo</p></li>
+                    <li><img src="logo-escudo-seguro.png" alt="Escudo Seguro" loading="lazy"><p data-i18n="desc_escudo">App de IA</p></li>
+                    <li><img src="logo-tienda.png" alt="La Tienda" loading="lazy"><p data-i18n="desc_tienda">Tienda con propósito</p></li>
+                    <li><img src="logo-revista.png" alt="La Revista" loading="lazy"><p data-i18n="desc_revista">Revista tech</p></li>
+                    <li><img src="logo-neuro-amigable.png" alt="Sello Neuro-Amigable" loading="lazy"><p data-i18n="desc_sello">Sello neuro-amigable</p></li>
+                    <li><img src="sello-english.png" alt="Global Neuro-Inclusive Seal" loading="lazy"><p data-i18n="desc_sello_en">Sello neuro-inclusivo global</p></li>
+                </ul>
             </div>
         </section>
     </main>
 
-    <footer class="main-footer">
-        <div class="container footer-content">
-            <div class="footer-brand">
-                <h3>SIGNAL RADIO</h3>
-                <p data-i18n="footer_slogan">Convivir, incluir y, conectar.</p>
-                <div class="initiative-ref">
-                    <span class="initiative-text" data-i18n="footer_initiative">Una iniciativa de:</span>
-                    <img src="logo.png" alt="Asperger para Asperger" class="initiative-logo">
-                </div>
-            </div>
-            <div class="footer-links">
-                <a href="#" data-i18n="link_privacy">Privacidad</a>
-                <a href="#" data-i18n="link_terms">Términos</a>
-                <a href="#" data-i18n="link_contact">Contacto</a>
-            </div>
-            <div class="footer-social">
-                <a href="https://instagram.com/aspergerparaasperger" target="_blank" aria-label="Instagram"><i
-                        class='bx bxl-instagram'></i></a>
-                <a href="https://x.com/paraasperger" target="_blank" aria-label="X (Twitter)"><i
-                        class='bx bxl-twitter'></i></a>
-                <a href="https://www.linkedin.com/company/asperger-para-asperger" target="_blank"
-                    aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Signal Radio. <span data-i18n="footer_rights">Todos los derechos reservados.</span></p>
+    <footer class="pie">
+        <div class="caja">
+            <img src="logo.png" alt="Asperger para Asperger" width="600" height="400" loading="lazy">
+            <nav>
+                <a href="https://instagram.com/aspergerparaasperger">Instagram</a>
+                <a href="https://x.com/paraasperger">X</a>
+                <a href="https://www.linkedin.com/company/asperger-para-asperger">LinkedIn</a>
+                <a href="https://www.aspergerparaasperger.org/politica-de-privacidad/" data-i18n="privacy">Privacidad</a>
+                <a href="https://www.aspergerparaasperger.org/terminos-y-condiciones/" data-i18n="terms">Términos</a>
+                <a href="mailto:info@aspergerparaasperger.org" data-i18n="contact">Contacto</a>
+            </nav>
+            <p class="derechos" data-i18n="rights">© 2027 Signal Radio, una iniciativa de Asperger para Asperger®. Todos los derechos reservados.</p>
         </div>
     </footer>
 
-    <!-- Onboarding Modal -->
-    <div class="modal-overlay" id="onboardingModal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeOnboarding()">
-                <i class='bx bx-x'></i>
-            </button>
-            <div style="text-align: center; margin-bottom: 30px;">
-                <h3 style="font-size: 2rem; margin-bottom: 10px;">Así funciona <span class="text-gradient">Signal</span>
-                </h3>
-                <p style="color: var(--text-muted);">Tu ecosistema sonoro para la productividad y el bienestar.</p>
-            </div>
-
-            <div class="step-card">
-                <div class="step-icon"><i class='bx bx-headphone'></i></div>
-                <div class="step-info">
-                    <h4 data-i18n="modal_step1_title">1. Modo Enfoque (Instrumental)</h4>
-                    <p data-i18n="modal_step1_desc">La base de nuestra programación es música instrumental curada para
-                        potenciar tu concentración, estudio o momentos de calma. Sin letras que distraigan.</p>
-                </div>
-            </div>
-
-            <div class="step-card">
-                <div class="step-icon"><i class='bx bx-user-voice'></i></div>
-                <div class="step-info">
-                    <h4 data-i18n="modal_step2_title">2. Conexión Humana</h4>
-                    <p data-i18n="modal_step2_desc">Intervenciones breves de voces neurodivergentes de todo el mundo.
-                        Historias y mensajes que te acompañan sin romper tu flujo de trabajo.</p>
-                </div>
-            </div>
-
-            <div class="step-card">
-                <div class="step-icon"><i class='bx bx-heart'></i></div>
-                <div class="step-info">
-                    <h4 data-i18n="modal_step3_title">3. Espacio Seguro</h4>
-                    <p data-i18n="modal_step3_desc">Un entorno libre de estridencias y ruidos molestos. Diseñado
-                        específicamente para la sensibilidad auditiva y el bienestar mental.</p>
-                </div>
-            </div>
-
-            <div class="step-card">
-                <div class="step-icon"><i class='bx bx-paper-plane'></i></div>
-                <div class="step-info">
-                    <h4 data-i18n="modal_step4_title">4. Tu Turno al Aire</h4>
-                    <p data-i18n="modal_step4_desc">Puedes enviar saludos, pedir canciones específicas (Focus, Relax,
-                        Energy) o grabar una nota de voz para ser parte de nuestra programación.</p>
-                </div>
-            </div>
-
-            <div style="text-align: center; margin-top: 30px;">
-                <button class="btn btn-primary"
-                    onclick="closeOnboarding(); const audio = document.getElementById('mainRadio'); if(audio) { audio.play().catch(e => console.log(e)); document.getElementById('listen').scrollIntoView({behavior: 'smooth'}); }"
-                    style="width: 100%;">
-                    <span data-i18n="modal_btn_start">¡Entendido, quiero escuchar!</span>
+    <div class="barra cristal" id="barra">
+            <button class="tocar" type="button" aria-label="Escuchar">
+                    <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l16 9-16 9z"/></svg>
+                    <svg class="pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>
                 </button>
-            </div>
-        </div>
+            <p><strong>Signal Radio</strong><br><span class="estado suave">Listo para escuchar</span></p>
+            <button class="boton linea" type="button" data-abre="mensaje" data-i18n="request">Pedir canción</button>
     </div>
-
-    <script>
-        // Simple Interaction Script
-        document.addEventListener('DOMContentLoaded', () => {
-            // Mobile Menu Toggle
-            const menuBtn = document.querySelector('.mobile-menu-btn');
-            const nav = document.querySelector('.main-nav');
-            const menuIcon = menuBtn.querySelector('i');
-
-            menuBtn.addEventListener('click', () => {
-                nav.classList.toggle('active');
-                if (nav.classList.contains('active')) {
-                    menuIcon.classList.remove('bx-menu');
-                    menuIcon.classList.add('bx-x');
-                } else {
-                    menuIcon.classList.remove('bx-x');
-                    menuIcon.classList.add('bx-menu');
-                }
-            });
-
-            // Smooth Scroll for Anchors
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href');
-                    document.querySelector(targetId).scrollIntoView({
-                        behavior: 'smooth'
-                    });
-
-                    // Auto Play if listening
-                    if (targetId === '#listen') {
-                        const audio = document.getElementById('mainRadio');
-                        if (audio && audio.paused) {
-                            audio.play().catch(e => console.log('Autoplay prevent:', e));
-                        }
-                    }
-
-                    // Close mobile menu if open
-                    if (nav.classList.contains('active')) {
-                        nav.classList.remove('active');
-                        menuIcon.classList.remove('bx-x');
-                        menuIcon.classList.add('bx-menu');
-                    }
-                });
-            });
-
-            // Cursor glow effect follow
-            const glow = document.querySelector('.cursor-glow');
-            document.addEventListener('mousemove', (e) => {
-                glow.style.left = e.clientX + 'px';
-                glow.style.top = e.clientY + 'px';
-            });
-
-            // Scroll Reveal Animation (Mejora 3)
-            const revealElements = document.querySelectorAll('.reveal');
-            const revealObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        observer.unobserve(entry.target); // Solo animar una vez (descomentar para infinito)
-                    }
-                });
-            }, {
-                root: null,
-                threshold: 0.15,
-                rootMargin: "0px 0px -50px 0px"
-            });
-            revealElements.forEach(el => revealObserver.observe(el));
-
-        });
-
-
-
-
-
-
-
-
-        // Initial translation load
-        let savedLang = localStorage.getItem('siteLang');
-
-        if (!savedLang) {
-            // Auto-detect browser language if no preference saved
-            const userLang = navigator.language || navigator.userLanguage;
-            savedLang = userLang.startsWith('en') ? 'en' : 'es';
-        }
-
-        // Ensure updateLanguageDOM is called if defined
-        if (typeof updateLanguageDOM === 'function') {
-            updateLanguageDOM(savedLang);
-        }
-
-
-        // Onboarding Modal Functions
-        function openOnboarding() {
-            const modal = document.getElementById('onboardingModal');
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Prevent background scrolling
-        }
-
-        function closeOnboarding() {
-            const modal = document.getElementById('onboardingModal');
-            modal.classList.remove('active');
-            document.body.style.overflow = ''; // Restore scrolling
-        }
-
-        // Close modal if clicked outside content
-        document.getElementById('onboardingModal').addEventListener('click', function (e) {
-            if (e.target === this) {
-                closeOnboarding();
-            }
-        });
-    </script>
-
-
-    <!-- Floating Radio Widget -->
-    <div class="floating-widget" id="floatingWidget">
-        <div class="widget-content">
-            <div class="w-header">
-                <div class="w-logo">
-                    <img src="logo2.jpg" alt="Logo">
-                    <div style="line-height: 1.2;">
-                        <span style="font-weight: 700; font-size: 1rem; color: #fff; display: block;">SIGNAL
-                            RADIO</span>
-                        <span style="font-size: 0.8rem; color: #a0a0b0;" data-i18n="widget_slogan">Señal Abierta</span>
-                    </div>
-                </div>
-                <div class="w-live-badge">
-                    <div
-                        style="width: 6px; height: 6px; background: #ff4d4d; border-radius: 50%; animation: blinkWidget 1.5s infinite;">
-                    </div>
-                    LIVE
-                </div>
-            </div>
-
-            <div class="w-controls">
-                <div class="w-info">
-                    <p class="label" data-i18n="widget_listening">Escuchando ahora</p>
-                    <p class="status" data-i18n="widget_status">Transmisión Online</p>
-                </div>
-                <button class="w-play-btn" id="widgetPlayBtn">
-                    <i class='bx bx-play'></i>
-                </button>
-            </div>
-            <audio id="widgetAudio" preload="none">
-                <source src="https://signalradio.aspergerparaasperger.org/listen/signal_radio/radio.mp3"
-                    type="audio/mpeg">
-            </audio>
-        </div>
-
-        <button class="widget-toggle-btn" id="widgetToggle" aria-label="Abrir Radio">
-            <div class="pulse-ring"></div>
-            <i class='bx bx-radio'></i>
-        </button>
-    </div>
-
-    <!-- Comment Widget -->
-    <div class="comment-widget" id="commentWidget">
-        <div class="comment-box">
-            <div class="c-header">
-                <h3 data-i18n="comment_title">Sugerir Música / Mensaje</h3>
-                <button class="c-close" id="closeCommentWidget"><i class='bx bx-x'></i></button>
-            </div>
-            <form class="c-form" id="commentForm">
-                <div class="form-group">
-                    <input type="text" placeholder="Tu Nombre" data-i18n-placeholder="placeholder_name" required>
-                </div>
-                <div class="form-group">
-                    <input type="email" placeholder="Tu Correo (Opcional)" data-i18n-placeholder="placeholder_email">
-                </div>
-                <div class="form-group">
-                    <select class="app-input"
-                        style="width:100%; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.05); padding:10px; border-radius:10px; color:#fff;"
-                        id="msgType">
-                        <option value="General" data-i18n="opt_general">Mensaje General</option>
-                        <option value="Focus" data-i18n="opt_focus">Música para Concentrarse</option>
-                        <option value="Relax" data-i18n="opt_relax">Música para Relajarse</option>
-                        <option value="Energy" data-i18n="opt_energy">Música para Subir Ánimo</option>
-                    </select>
-                </div>
-                <!-- Honeypot for anti-spam (Hidden from humans) -->
-                <div class="form-group visually-hidden">
-                    <input type="text" name="b_check" tabindex="-1" autocomplete="off"
-                        placeholder="No llenar si eres humano">
-                </div>
-                <div class="form-group">
-                    <textarea placeholder="Escribe tu sugerencia de canción o mensaje aquí..."
-                        data-i18n-placeholder="placeholder_msg" required></textarea>
-                </div>
-                <button type="submit" class="c-submit-btn" data-i18n="btn_send">Enviar Mensaje</button>
-            </form>
-        </div>
-        <button class="comment-toggle-btn" id="toggleCommentWidget" aria-label="Abrir Mensajes">
-            <i class='bx bx-message-detail'></i>
-        </button>
-        <!-- Tooltip removed manually to reduce visual clutter -->
-    </div>
-
-    <script>
-        // Floating Widget Logic
-        const widget = document.getElementById('floatingWidget');
-        const toggleBtn = document.getElementById('widgetToggle');
-        const playBtn = document.getElementById('widgetPlayBtn');
-        const widgetAudio = document.getElementById('widgetAudio');
-        const widgetIcon = playBtn.querySelector('i');
-
-        toggleBtn.addEventListener('click', () => {
-            widget.classList.toggle('expanded');
-        });
-
-        playBtn.addEventListener('click', () => {
-            // Optional: Stop main hero audio if it exists and is playing to avoid echo
-            const heroAudio = document.querySelector('.player-container audio');
-            if (heroAudio && !heroAudio.paused) {
-                heroAudio.pause();
-            }
-
-            if (widgetAudio.paused) {
-                widgetAudio.load();
-                widgetAudio.play();
-                widgetIcon.classList.remove('bx-play');
-                widgetIcon.classList.add('bx-pause');
-                toggleBtn.classList.add('playing');
-            } else {
-                widgetAudio.pause();
-                widgetIcon.classList.add('bx-play');
-                widgetIcon.classList.remove('bx-pause');
-                toggleBtn.classList.remove('playing');
-            }
-        });
-    </script>
-
-    <script>
-        /* Internationalization Support */
-        const translations = {
-            'es': {
-                'banner_tag': '✨ FELIZ AÑO NUEVO 2027',
-                'sleep_timer_label': 'Dormir:',
-                'timer_off': 'Off',
-                'sleep_timer_msg': 'Temporizador de sueño finalizado. ¡Buenas noches!',
-                'banner_text': 'Signal Radio te desea un año tranquilo, a tu ritmo y a tu manera. Gracias por escucharnos.',
-                'share_btn': 'Compartir',
-                'nav_about': 'Quiénes somos',
-                'nav_what_we_do': 'Qué hacemos',
-                'nav_impact': 'Impacto',
-                'nav_schedule_menu': 'Programación',
-                'nav_listen': 'Escuchar ahora',
-                'hero_live': 'EN LÍNEA',
-                'hero_subtitle': 'La primera señal abierta neuro-amigable y neuro-inclusiva de origen hispanohablante para el mundo. Con el respaldo de 11 años de trayectoria de Asperger para Asperger®, usamos la música global y nuestra voz neurodivergente como puente para la convivencia y la inclusión laboral de toda la diversidad cognitiva.',
-                'player_label': 'Señal en Vivo',
-                'player_note': 'Conectando talento hispano con el mundo.',
-                'hero_community': 'Sumarse a la comunidad',
-                'schedule_title_1': 'Programación',
-                'schedule_title_2': 'Semanal',
-                'badge_premiere': 'ESTRENO',
-                'topic_label': 'Tema:',
-                'guest_label': 'Invitado Especial:',
-                'time_est': '12:30 PM Hora Bogotá / EST',
-                'time_7pm': '7:00 PM Hora Bogotá / EST',
-                'date_feb': '28 de Enero al 11 de Febrero, 2026',
-                'rotation_note': 'Rotación por 2 semanas.',
-                'badge_deferred': 'DIFERIDO',
-                'topic_165': 'Importancia de la consulta pediátrica en el Autismo',
-                'topic_166': 'Migración y Cambio en población Asperger',
-                'topic_ignacio': 'Importancia de desarrollar habilidades sociales en el Espectro Autista',
-                'mon_sun': 'Lunes a Domingo',
-                'from_spain': 'desde Valencia, España',
-                'clock_title': 'Horarios',
-                'clock_highlight': 'Globales',
-                'about_title': 'Quiénes',
-                'about_highlight': 'Somos',
-                'about_lead': 'Iniciativa de inclusión laboral <strong class="text-cyan">Asperger para Asperger®</strong>.',
-                'about_desc': 'Signal Radio es la señal pionera de Asperger para Asperger® hacia el mundo. Somos el primer escenario sonoro diseñado para todos donde la diversidad cognitiva hispana lidera una programación musical global. Con el respaldo de 11 años de trayectoria de Asperger para Asperger®, derribamos barreras para la convivencia e inclusión laboral del talento neurodivergente.',
-                'services_title': 'Nuestra',
-                'services_highlight': 'Señal',
-                card1_title: "Radio Online", card1_desc: "Un ecosistema sonoro diseñado para tu mente: <strong>Música instrumental para el enfoque</strong> y <strong>voces con diversidad cognitiva para la conexión</strong>.",
-                card2_title: "Ecosistema de Talento", card2_desc: "Un puente entre el potencial neurodivergente y oportunidades reales de desarrollo.", card2_cta: "Explorar Ecosistema",
-                card3_title: "Talento y Diversidad", card3_desc: "Una plataforma donde se promociona la diversidad cognitiva. Apoya a los creadores.", card3_cta: "Ver Talento",
-                'card4_title': 'Voces Neurodivergentes',
-                'card4_desc': 'Un escenario global para visibilizar historias, compartir conocimientos y celebrar el valor de pensar diferente.',
-                'values_title': 'Impacto y',
-                'values_highlight': 'Valores',
-                'value1_title': 'Inclusión',
-                'value1_desc': 'Sin barreras.',
-                'value2_title': 'Autenticidad',
-                'value2_desc': 'Voces reales y auténticas.',
-                'value3_title': 'Comunidad',
-                'value3_desc': 'Red de apoyo y crecimiento mutuo.',
-                'value4_title': 'Innovación',
-                'value4_desc': 'Mirando siempre hacia el futuro.',
-                'trust_label': 'RECONOCIMIENTOS Y ESTÁNDARES',
-                'spaces_title': 'Signal en tu',
-                'spaces_highlight': 'Espacio',
-                'spaces_lead': '¿Tienes un Café, Hotel u Oficina?',
-                'spaces_desc': 'Convierte tu negocio en un <strong>Espacio Neuro-Inclusivo</strong>. Nuestra programación musical está curada para favorecer la <strong>calma, la concentración y el bienestar</strong>, creando la atmósfera perfecta para tus clientes y colaboradores mientras apoyas una causa global.',
-                'benefit1': '<i class=\'bx bx-check-circle\'></i> Ambiente sonoro sin estridencias.',
-                'benefit2': '<i class=\'bx bx-check-circle\'></i> Ideal para el "Deep Work" y conversaciones.',
-                'benefit_eq': '<i class=\'bx bx-equalizer\'></i> Fusión de instrumental/voz para el enfoque sin aislamiento.',
-                'benefit3': '<i class=\'bx bx-check-circle\'></i> Distintivo digital de "Marca Inclusiva".',
-                'btn_certify': 'Certifica tu Espacio Gratis',
-                'btn_local_play': 'Play para tu Local',
-                'badge_new': 'NUEVO',
-                'badge_header': 'AQUÍ SUENA',
-                'badge_zone': 'ZONA NEURO-AMIGABLE',
-                'badge_verified': 'ESPACIO INCLUSIVO CERTIFICADO',
-                'badge_initiative': 'Una iniciativa de:',
-                'badge_caption': 'Ejemplo de Sticker para puerta',
-                'app_fallback_text': '¿No puedes descargar la app? Accede a la',
-                'app_fallback_link': 'versión móvil aquí',
-                'ecosystem_label': 'ECOSISTEMA DE SOLUCIONES',
-                'desc_autenticamente': 'Bolsa de Empleo',
-                'desc_escudo': 'App de IA',
-                'desc_tienda': 'Tienda con Propósito',
-                'desc_revista': 'Revista Tech',
-                'cta_title': 'Sintoniza el',
-                'cta_highlight': 'Futuro',
-                'cta_desc': 'Forma parte de una comunidad que valora el talento por lo que es.',
-                'cta_join': 'Unirse a la Comunidad',
-                'cta_more': 'Más Soluciones',
-                'nav_espectro': '📬 El Espectro',
-                'espectro_title': '📬 ¿Te gusta lo que suena? Recibe El Espectro Semanal',
-                'espectro_desc': 'El boletín gratuito de Asperger para Asperger: novedades de Signal Radio y de la comunidad, guías prácticas y el stand de la semana. Cada fin de semana en tu correo.',
-                'espectro_btn': 'Suscribirme gratis',
-                'footer_slogan': 'Convivir, incluir y, conectar.',
-                'footer_initiative': 'Una iniciativa de:',
-                'link_privacy': 'Privacidad',
-                'link_terms': 'Términos',
-                'link_contact': 'Contacto',
-                'footer_rights': 'Todos los derechos reservados.',
-                'widget_slogan': 'La Primera Radio Neuro-Inclusiva',
-                'widget_listening': 'Escuchando ahora',
-                'widget_status': 'Transmisión Online',
-                'view_local_time': 'Ver en mi horario local',
-                'local_time_msg': 'Tu hora local es <strong>{time}</strong>. (Bogotá {offset})',
-                'comment_title': 'Sugerir Música / Mensaje',
-                'placeholder_name': 'Tu Nombre',
-                'placeholder_email': 'Tu Correo (Opcional)',
-                'placeholder_msg': 'Escribe tu sugerencia de canción o mensaje aquí...',
-                'btn_send': 'Enviar Mensaje',
-                'comment_tooltip': '¡Pide tu canción o saludo!',
-                'opt_general': 'Mensaje General',
-                'opt_focus': 'Música para Concentrarse',
-                'opt_relax': 'Música para Relajarse',
-                'opt_energy': 'Música para Subir Ánimo',
-                'modal_step1_title': '1. Modo Enfoque (Instrumental)',
-                'modal_step1_desc': 'La base de nuestra programación es música instrumental curada para potenciar tu concentración, estudio o momentos de calma. Sin letras que distraigan.',
-                'modal_step2_title': '2. Conexión Humana',
-                'modal_step2_desc': 'Intervenciones breves de voces de la diversidad cognitiva de todo el mundo. Historias y mensajes que te acompañan sin romper tu flujo de trabajo.',
-                'modal_step3_title': '3. Espacio Seguro',
-                'modal_step3_desc': 'Un entorno libre de estridencias y ruidos molestos. Diseñado específicamente para la sensibilidad auditiva y el bienestar mental.',
-                'modal_step4_title': '4. Tu Turno al Aire',
-                'modal_step4_desc': 'Puedes enviar saludos, pedir canciones específicas (Focus, Relax, Energy) o grabar una nota de voz para ser parte de nuestra programación.',
-                'modal_btn_start': '¡Entendido, quiero escuchar!',
-                'voice_msg_title': 'Tu Voz, Nuestra Señal',
-                'voice_msg_desc': 'Te invitamos a dejar un mensaje de voz compartiendo tu vivencia en la comunidad y tu visión sobre la aceptación de la diversidad cognitiva. Tu voz importa.',
-                'btn_record_voice': 'Grabar Mensaje de Voz',
-                'android_soon': 'PRONTO',
-                'ticker_app_ios': '¡App iOS ya disponible! descárgala en la App Store.',
-                'ticker_app_android': 'Android: ¡Muy pronto!',
-                's_live_thu': 'REPETICIÓN DE VIERNES A MIÉRCOLES - ESTRENO LOS JUEVES',
-                's_daily': 'LUNES A DOMINGO',
-                's_futbol_desc': 'Análisis, debate y pasión por el deporte rey desde una perspectiva única.',
-                's_sint_topic': 'Invitados Varios',
-                's_talks_title': 'Charlas Talks: Construyendo Realidades',
-                's_talks_desc': 'Conversaciones que inspiran y transforman realidades.',
-                'ticker_futbol_launch': 'A partir de mañana Jueves podrán escuchar: Hablando de Fútbol con Gómez y López',
-                'ticker_item_1': '✨ Conectamos capacidades con oportunidades. <a href="https://autenticamentecapaces.work" target="_blank" style="color:inherit; text-decoration:underline;">Visita nuestro ecosistema de inclusión</a>',
-                'ticker_item_2': '🛒 Promovemos el talento con diversidad cognitiva. <a href="https://tienda.aspergerparaasperger.org" target="_blank" style="color:inherit; text-decoration:underline;">Visita la Tienda</a>',
-                'ticker_item_3': '🎙️ Signal Radio: Tu espacio de enfoque y conexión.',
-                'event_badge': 'EVENTO ESPECIAL',
-                'event_title_1': 'Transmisión',
-                'event_title_2': 'Especial 18F',
-                'event_desc': 'Acompáñanos en esta transmisión especial del 18 de Febrero. Un espacio para compartir visión y futuro.',
-                'event_btn': 'Ver canal de YouTube'
-            },
-            'en': {
-                'banner_tag': '✨ HAPPY NEW YEAR 2027',
-                'sleep_timer_label': 'Sleep:',
-                'timer_off': 'Off',
-                'sleep_timer_msg': 'Sleep timer finished. Good night!',
-                'banner_text': 'Signal Radio wishes you a peaceful year, at your own pace and in your own way. Thank you for listening.',
-                'share_btn': 'Share',
-                'nav_about': 'About Us',
-                'nav_what_we_do': 'What We Do',
-                'nav_impact': 'Impact',
-                'nav_schedule_menu': 'Schedule',
-                'nav_listen': 'Listen Now',
-                'hero_live': 'ONLINE',
-                'hero_subtitle': 'The first Hispanic-led open signal for the world. Backed by 11 years of experience from Asperger para Asperger®, we use global music and voices of cognitive diversity as a bridge for coexistence and workplace inclusion of neurodivergent talent.',
-                'player_label': 'Live Signal',
-                'player_note': '<i class=\'bx bx-world\'></i> <strong>Cultural Immersion:</strong> Engaging content in Spanish. Connect with the authentic sound of our community.',
-                'hero_community': 'Join the Community',
-                'schedule_title_1': 'Weekly',
-                'schedule_title_2': 'Schedule',
-                'badge_premiere': 'PREMIERE',
-                'topic_label': 'Topic:',
-                'guest_label': 'Special Guest:',
-                'time_est': '12:30 PM Bogota / EST',
-                'time_7pm': '7:00 PM Bogota / EST',
-                'date_feb': 'January 28 - Feb 11, 2026',
-                'rotation_note': 'Rotation for 2 weeks.',
-                'badge_deferred': 'REBROADCAST',
-                'modal_step1_title': '1. Focus Mode (Instrumental)',
-                'modal_step1_desc': 'Our programming base is curated instrumental music to boost your concentration, study, or moments of calm. No distracting lyrics.',
-                'modal_step2_title': '2. Human Connection',
-                'modal_step2_desc': 'Brief interventions from voices of cognitive diversity from around the world. Stories and messages that accompany you without breaking your workflow.',
-                'modal_step3_title': '3. Safe Space',
-                'modal_step3_desc': 'An environment free of stridency and annoying noises. Designed specifically for auditory sensitivity and mental well-being.',
-                'modal_step4_title': '4. Your Turn On Air',
-                'modal_step4_desc': 'You can send greetings, request specific songs (Focus, Relax, Energy), or record a voice note to be part of our programming.',
-                'modal_btn_start': 'Got it, let\'s listen!',
-                'voice_msg_title': 'Your Voice, Our Signal',
-                'voice_msg_desc': 'We invite you to leave a voice message sharing your experience in the community and your vision on the acceptance of neurodivergent talent. Your voice matters.',
-                'btn_record_voice': 'Record Voice Message',
-                'topic_165': 'Importance of Pediatric Consultation in Autism',
-                'topic_166': 'Migration and Change in the Asperger Population',
-                'topic_ignacio': 'Importance of developing social skills in the Autism Spectrum',
-                'mon_sun': 'Monday to Sunday',
-                'from_spain': 'from Valencia, Spain',
-                'clock_title': 'Global',
-                'clock_highlight': 'Hours',
-                'about_title': 'About',
-                'about_highlight': 'Us',
-                'about_lead': 'Labor inclusion initiative <strong class="text-cyan">Asperger para Asperger®</strong>.',
-                'about_desc': 'Signal Radio is the pioneer signal from Asperger para Asperger® to the world. We are the first acoustic stage designed for everyone, where Hispanic cognitive diversity leads a global musical programming. Backed by 11 years of experience from Asperger para Asperger®, we tear down barriers for coexistence and workplace inclusion for neurodivergent talent.',
-                'services_title': 'Our',
-                'services_highlight': 'Solutions',
-                card1_title: "Online Radio", card1_desc: "A sound ecosystem designed for your mind: <strong>Instrumental music for focus</strong> and <strong>votes of cognitive diversity for connection</strong>.",
-                card2_title: "Talent Ecosystem", card2_desc: "A bridge between neurodivergent potential and real development opportunities.", card2_cta: "Explore Ecosystem",
-                card3_title: "Talent & Diversity", card3_desc: "A platform promoting cognitive diversity talent. Support the creators.", card3_cta: "View Talent",
-                'card4_title': 'Neurodivergent Voices',
-                'card4_desc': 'A global stage to visualize stories, share knowledge, and celebrate the value of thinking differently.',
-                'values_title': 'Impact &',
-                'values_highlight': 'Values',
-                'value1_title': 'Inclusion',
-                'value1_desc': 'Without barriers.',
-                'value2_title': 'Authenticity',
-                'value2_desc': 'Real and authentic voices.',
-                'value3_title': 'Community',
-                'value3_desc': 'Support network and mutual growth.',
-                'value4_title': 'Innovation',
-                'value4_desc': 'Always looking towards the future.',
-                'trust_label': 'RECOGNITIONS & STANDARDS',
-                'spaces_title': 'Signal in your',
-                'spaces_highlight': 'Space',
-                'spaces_lead': 'Do you have a Cafe, Hotel, or Office?',
-                'spaces_desc': 'Turn your business into a <strong>Neuro-Inclusive Space</strong>. Our musical programming is curated to favor <strong>calm, concentration, and well-being</strong>, creating the perfect atmosphere for your clients and collaborators while supporting a global cause.',
-                'benefit1': '<i class=\'bx bx-check-circle\'></i> Sound environment without stridency.',
-                'benefit2': '<i class=\'bx bx-check-circle\'></i> Ideal for "Deep Work" and conversations.',
-                'benefit_eq': '<i class=\'bx bx-equalizer\'></i> Instrumental/Voice fusion for focus without isolation.',
-                'benefit3': '<i class=\'bx bx-check-circle\'></i> Digital "Inclusive Brand" badge.',
-                'btn_certify': 'Certify your Space Free',
-                'btn_local_play': 'Play for your Venue',
-                'badge_new': 'NEW',
-                'badge_header': 'PLAYING HERE',
-                'badge_zone': 'NEURO-FRIENDLY ZONE',
-                'badge_verified': 'CERTIFIED INCLUSIVE SPACE',
-                'badge_initiative': 'An initiative by:',
-                'badge_caption': 'Door Sticker Example',
-                'app_fallback_text': 'Can\'t download the app? Access our',
-                'app_fallback_link': 'mobile web version here',
-                'ecosystem_label': 'SOLUTIONS ECOSYSTEM',
-                'desc_autenticamente': 'Job Board',
-                'desc_escudo': 'AI App',
-                'desc_tienda': 'Store with Purpose',
-                'desc_revista': 'Tech Magazine',
-                'cta_title': 'Tune in the',
-                'cta_highlight': 'Future',
-                'cta_desc': 'Be part of a community that values talent for what it is.',
-                'cta_join': 'Join the Community',
-                'cta_more': 'More Solutions',
-                'nav_espectro': '📬 Newsletter',
-                'espectro_title': '📬 Like what you hear? Get El Espectro Semanal',
-                'espectro_desc': 'The free Asperger para Asperger newsletter (in Spanish): Signal Radio and community news, practical guides and the booth of the week. Every weekend in your inbox.',
-                'espectro_btn': 'Subscribe for free',
-                'footer_slogan': 'Coexist, include, and connect.',
-                'footer_initiative': 'An initiative by:',
-                'link_privacy': 'Privacy',
-                'link_terms': 'Terms',
-                'link_contact': 'Contact',
-                'footer_rights': 'All rights reserved.',
-                'widget_slogan': 'The First Neuro-Inclusive Radio',
-                'widget_listening': 'Listening now',
-                'widget_status': 'Online Stream',
-                'comment_title': 'Suggest Music / Message',
-                'placeholder_name': 'Your Name',
-                'placeholder_email': 'Your Email (Optional)',
-                'placeholder_msg': 'Write your song suggestion or message here...',
-                'btn_send': 'Send Message',
-                'comment_tooltip': 'Ask for a song or shoutout!',
-                'opt_general': 'General Message',
-                'opt_focus': 'Music for Focus',
-                'opt_relax': 'Music for Relax',
-                'opt_energy': 'Music for Energy',
-                'view_local_time': 'View in my local time',
-                'local_time_msg': 'Your local time is <strong>{time}</strong>. (Bogota {offset})',
-                'local_time_msg': 'Your local time is <strong>{time}</strong>. (Bogota {offset})',
-                'android_soon': 'SOON',
-                'ticker_app_ios': 'iOS App available now! Get it on the App Store.',
-                'ticker_app_android': 'Android: Coming very soon!',
-                's_live_thu': 'REPLAY FRIDAY TO WEDNESDAY - PREMIERE THURSDAYS',
-                's_daily': 'MONDAY TO SUNDAY',
-                's_futbol_desc': 'Analysis, debate, and passion for the king of sports from a unique perspective (Spoken in Spanish).',
-                's_sint_topic': 'Various Guests (Spoken in Spanish)',
-                's_talks_title': 'Charlas Talks: Building Realities',
-                's_talks_desc': 'Conversations that inspire and transform realities (Spoken in Spanish).',
-                'ticker_futbol_launch': 'Starting tomorrow Thursday you can listen to: Hablando de Fútbol with Gómez & López',
-                'ticker_item_1': '✨ Connecting capabilities with opportunities. <a href="https://autenticamentecapaces.work" target="_blank" style="color:inherit; text-decoration:underline;">Visit our inclusion ecosystem</a>',
-                'ticker_item_2': '🛒 Promoting neurodivergent talent. <a href="https://tienda.aspergerparaasperger.org" target="_blank" style="color:inherit; text-decoration:underline;">Visit the Store</a>',
-                'ticker_item_3': '🎙️ Signal Radio: Your space for focus and connection.',
-                'event_badge': 'SPECIAL EVENT',
-                'event_title_1': '18F',
-                'event_title_2': 'Broadcast',
-                'event_desc': 'Join us for this special broadcast on February 18th. A space to share vision and future.',
-                'event_btn': 'Watch on YouTube'
-            }
-        };
-
-        function toggleLanguage() {
-            const currentLang = localStorage.getItem('siteLang') === 'en' ? 'en' : 'es';
-            const newLang = currentLang === 'es' ? 'en' : 'es';
-            updateLanguageDOM(newLang);
-        }
-
-        function updateLanguageDOM(lang) {
-            // Save preference
-            localStorage.setItem('siteLang', lang);
-
-            // Update Toggle UI
-            const switchEl = document.getElementById('langSwitch');
-            const btns = switchEl.querySelectorAll('.lang-option');
-
-            if (lang === 'en') {
-                switchEl.classList.add('en-active');
-                document.getElementById('btn-en').classList.add('active');
-                document.getElementById('btn-es').classList.remove('active');
-            } else {
-                switchEl.classList.remove('en-active');
-                document.getElementById('btn-es').classList.add('active');
-                document.getElementById('btn-en').classList.remove('active');
-            }
-
-            // Update Text Content
-            const texts = translations[lang];
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (texts[key]) {
-                    el.innerHTML = texts[key];
-                }
-            });
-
-            // Update Placeholders
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                const key = el.getAttribute('data-i18n-placeholder');
-                if (texts[key]) {
-                    el.placeholder = texts[key];
-                }
-            });
-
-            // Update HTML lang attribute
-            document.documentElement.lang = lang;
-
-            // Update Badge Image logic
-            const badgeImg = document.getElementById('badge-logo-img');
-            if (badgeImg) {
-                badgeImg.src = lang === 'en' ? 'sello-english.png' : 'logo-neuro-amigable.png';
-            }
-
-            // Update Certify Button Link
-            const btnCertify = document.getElementById('btn-signal-space');
-            if (btnCertify) {
-                btnCertify.href = lang === 'en'
-                    ? 'https://lp.aspergerparaasperger.org/yuxztnjz'
-                    : 'https://lp.aspergerparaasperger.org/22wd5h94';
-            }
-        }
-
-        /* World Clock Logic */
-        const cities = [
-            { name_es: 'Los Angeles', name_en: 'Los Angeles', zone: 'America/Los_Angeles' },
-            { name_es: 'Austin', name_en: 'Austin', zone: 'America/Chicago' },
-            { name_es: 'CDMX', name_en: 'Mexico City', zone: 'America/Mexico_City' },
-            { name_es: 'Costa Rica', name_en: 'Costa Rica', zone: 'America/Costa_Rica' },
-            { name_es: 'Bogotá', name_en: 'Bogota', zone: 'America/Bogota' },
-            { name_es: 'Miami', name_en: 'Miami', zone: 'America/New_York' },
-            { name_es: 'Caracas', name_en: 'Caracas', zone: 'America/Caracas' },
-            { name_es: 'Chile', name_en: 'Chile', zone: 'America/Santiago' },
-            { name_es: 'Buenos Aires', name_en: 'Buenos Aires', zone: 'America/Argentina/Buenos_Aires' },
-            { name_es: 'Lisboa', name_en: 'Lisbon', zone: 'Europe/Lisbon' },
-            { name_es: 'Londres', name_en: 'London', zone: 'Europe/London' },
-            { name_es: 'Madrid', name_en: 'Madrid', zone: 'Europe/Madrid' },
-            { name_es: 'Zúrich', name_en: 'Zurich', zone: 'Europe/Zurich' },
-            { name_es: 'Perth', name_en: 'Perth', zone: 'Australia/Perth' },
-            { name_es: 'Tokio', name_en: 'Tokyo', zone: 'Asia/Tokyo' },
-            { name_es: 'Sídney', name_en: 'Sydney', zone: 'Australia/Sydney' }
-        ];
-
-        const clockGrid = document.getElementById('clockGrid');
-
-        function initClocks() {
-            if (!clockGrid) return;
-            clockGrid.innerHTML = '';
-            cities.forEach(city => {
-                const div = document.createElement('div');
-                div.className = 'clock-card';
-                // Remove spaces for ID
-                const safeName = city.name_es.replace(/\s/g, '');
-                div.innerHTML = `
-                    <div class="clock-city" data-city-es="${city.name_es}" data-city-en="${city.name_en}">${city.name_es}</div>
-                    <div class="clock-time" id="clock-${safeName}">--:--</div>
-                `;
-                clockGrid.appendChild(div);
-            });
-            updateClocks();
-            setInterval(updateClocks, 1000);
-
-            // Also update city names based on current lang
-            updateClockNames();
-        }
-
-        function updateClockNames() {
-            const lang = localStorage.getItem('siteLang') || 'es';
-            document.querySelectorAll('.clock-city').forEach(el => {
-                el.innerText = lang === 'en' ? el.getAttribute('data-city-en') : el.getAttribute('data-city-es');
-            });
-        }
-
-        // Hook into toggleLanguage to update clocks immediately
-        const originalToggle = toggleLanguage;
-        toggleLanguage = function () {
-            originalToggle();
-            updateClockNames();
-        }
-
-        function updateClocks() {
-            cities.forEach(city => {
-                const safeName = city.name_es.replace(/\s/g, '');
-                const timeEl = document.getElementById(`clock-${safeName}`);
-                if (timeEl) {
-                    const time = new Date().toLocaleTimeString('es-ES', {
-                        timeZone: city.zone,
-                        hour: '2-digit',
-                        minute: '2-digit',
-                        second: '2-digit',
-                        hour12: true
-                    });
-                    timeEl.innerText = time;
-                }
-            });
-        }
-
-        /* Time Converter Logic */
-        function calculateLocalTime(timeStr, baseZone, btnEl) {
-            const container = btnEl.nextElementSibling;
-            const lang = localStorage.getItem('siteLang') || 'es';
-            const texts = translations[lang];
-
-            // 1. Create a date object for the base time (today at 'timeStr' in Bogota)
-            const [hours, minutes] = timeStr.split(':');
-            const now = new Date();
-
-            // Format for Bogota
-            const bogotaTime = new Intl.DateTimeFormat('en-US', {
-                timeZone: baseZone,
-                year: 'numeric', month: '2-digit', day: '2-digit',
-                hour: '2-digit', minute: '2-digit', second: '2-digit',
-                hour12: false
-            }).formatToParts(now);
-
-            const bYear = bogotaTime.find(p => p.type === 'year').value;
-            const bMonth = bogotaTime.find(p => p.type === 'month').value;
-            const bDay = bogotaTime.find(p => p.type === 'day').value;
-
-            // Target time in Bogota ISO format
-            const targetISO = `${bYear}-${bMonth}-${bDay}T${hours}:${minutes}:00`;
-
-            // Create date object interpreting targetISO as being in America/Bogota
-            const bogotaOffset = -5; // Bogota is UTC-5 (no DST usually)
-            const dateInBogota = new Date(new Date(targetISO).getTime() + (bogotaOffset * 60 * 60 * 1000));
-            // Actually, simpler:
-            const formatter = new Intl.DateTimeFormat('en-US', {
-                timeZone: baseZone,
-                hour: 'numeric', minute: 'numeric', hour12: false
-            });
-
-            // Detect user offset
-            const userDate = new Date();
-            const userFormatter = new Intl.DateTimeFormat('en-US', {
-                hour: 'numeric', hour12: false
-            });
-
-            // Get current hour in Bogota and User to find diff
-            const bogotaHour = parseInt(new Intl.DateTimeFormat('en-US', { timeZone: baseZone, hour: 'numeric', hour12: false }).format(now));
-            const userHour = parseInt(new Intl.DateTimeFormat('en-US', { hour: 'numeric', hour12: false }).format(now));
-
-            // More robust diff using Date objects
-            const bDateStr = now.toLocaleString('en-US', { timeZone: baseZone });
-            const uDateStr = now.toLocaleString('en-US'); // Local
-            const bDateObj = new Date(bDateStr);
-            const uDateObj = new Date(uDateStr);
-            const diffHours = Math.round((uDateObj - bDateObj) / (1000 * 60 * 60));
-
-            const offsetSign = diffHours >= 0 ? '+' : '';
-            const offsetText = `${offsetSign}${diffHours}h`;
-
-            // Calculate user local time for the target
-            const targetDate = new Date(bDateObj);
-            targetDate.setHours(parseInt(hours), parseInt(minutes), 0);
-
-            // Convert to local string
-            const localTimeStr = new Date(targetDate.getTime() + (diffHours * 60 * 60 * 1000)).toLocaleTimeString([], {
-                hour: '2-digit',
-                minute: '2-digit',
-                hour12: true
-            });
-
-            const resultMsg = texts['local_time_msg']
-                .replace('{time}', localTimeStr)
-                .replace('{offset}', offsetText);
-
-            container.innerHTML = resultMsg;
-            container.style.display = 'block';
-            btnEl.style.display = 'none';
-        }
-
-        // 3. Custom Player Logic (Mejora 1)
-        document.addEventListener('DOMContentLoaded', () => {
-            const audioPlayer = document.getElementById('mainRadio');
-            const customPlayer = document.getElementById('customPlayer');
-            const playBtn = document.getElementById('cpPlayBtn');
-            const playIcon = playBtn.querySelector('i');
-            const volSlider = document.getElementById('cpVolSlider');
-            const volIcon = document.getElementById('cpVolIcon');
-            const statusText = document.getElementById('cpStatus');
-
-            if (audioPlayer && customPlayer) {
-
-                // Play/Pause Action
-                playBtn.addEventListener('click', () => {
-                    if (audioPlayer.paused) {
-                        audioPlayer.play().catch(e => console.error(e));
-                    } else {
-                        audioPlayer.pause();
-                    }
-                });
-
-                // Update UI on Play
-                audioPlayer.addEventListener('play', () => {
-                    customPlayer.classList.add('is-playing');
-                    playIcon.classList.remove('bx-play');
-                    playIcon.classList.add('bx-pause');
-                    statusText.innerText = "Reproduciendo";
-                });
-
-                // Update UI on Pause
-                audioPlayer.addEventListener('pause', () => {
-                    customPlayer.classList.remove('is-playing');
-                    playIcon.classList.remove('bx-pause');
-                    playIcon.classList.add('bx-play');
-                    statusText.innerText = "En Pausa";
-                });
-
-                // Volume Control (Desktop)
-                if (volSlider) {
-                    volSlider.addEventListener('input', (e) => {
-                        const v = e.target.value;
-                        audioPlayer.volume = v;
-
-                        // Update Icon
-                        if (v == 0) {
-                            volIcon.className = 'bx bx-volume-mute';
-                        } else if (v < 0.5) {
-                            volIcon.className = 'bx bx-volume-low';
-                        } else {
-                            volIcon.className = 'bx bx-volume-full';
-                        }
-                    });
-
-                    // Quick Mute/Unmute
-                    volIcon.addEventListener('click', () => {
-                        if (audioPlayer.volume > 0) {
-                            audioPlayer.dataset.lastVol = audioPlayer.volume;
-                            audioPlayer.volume = 0;
-                            volSlider.value = 0;
-                            volIcon.className = 'bx bx-volume-mute';
-                        } else {
-                            const lastV = audioPlayer.dataset.lastVol || 1;
-                            audioPlayer.volume = lastV;
-                            volSlider.value = lastV;
-                            volIcon.className = lastV > 0.5 ? 'bx bx-volume-full' : 'bx bx-volume-low';
-                        }
-                    });
-                }
-            }
-        });
-
-        // Initialize clocks
-        initClocks();
-
-
-        /* Comment Widget Logic */
-        const commentWidget = document.getElementById('commentWidget');
-        const toggleComment = document.getElementById('toggleCommentWidget');
-        const closeComment = document.getElementById('closeCommentWidget');
-        const commentForm = document.getElementById('commentForm');
-
-        if (toggleComment) {
-            toggleComment.addEventListener('click', () => {
-                commentWidget.classList.toggle('active');
-            });
-        }
-
-        if (closeComment) {
-            closeComment.addEventListener('click', () => {
-                commentWidget.classList.remove('active');
-            });
-        }
-
-        if (commentForm) {
-            commentForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-
-                const btn = commentForm.querySelector('button[type="submit"]');
-                const originalText = btn.innerText;
-                const lang = localStorage.getItem('siteLang') || 'es';
-
-                const sendingText = lang === 'en' ? 'Sending...' : 'Enviando...';
-
-                const nameInput = commentForm.querySelector('input[type="text"]:not([name="b_check"])');
-                const emailInput = commentForm.querySelector('input[type="email"]');
-                const msgInput = commentForm.querySelector('textarea');
-                const msgTypeInput = document.getElementById('msgType');
-                const honeypot = commentForm.querySelector('input[name="b_check"]');
-
-                // 1. Anti-Bot: Honeypot Check
-                if (honeypot && honeypot.value !== "") {
-                    console.log('Bot detected via honeypot');
-                    return; // Silently fail for bots
-                }
-
-                // 2. Anti-Bot: Simple Rate Limiting (1 mensaje cada 2 minutos)
-                const lastSent = localStorage.getItem('lastMsgSent');
-                if (lastSent && (Date.now() - lastSent) < 120000) {
-                    alert(lang === 'en' ? 'Please wait a few minutes before sending another message.' : 'Por favor espera unos minutos antes de enviar otro mensaje.');
-                    return;
-                }
-
-                const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz32V9hOaLUD4n69xyo6nbJ1hlKG096KajYY0HqUJqRNi945O09NOHXV_66_X_zeAiM/exec';
-
-                if (SCRIPT_URL === 'TU_URL_DE_GOOGLE_SCRIPT_AQUI') {
-                    alert('¡Falta configurar la URL de Google Sheets! Revisa el archivo INSTRUCCIONES_GOOGLE_SHEETS.md');
-                    return;
-                }
-
-                btn.innerText = sendingText;
-                btn.disabled = true;
-
-                const data = {
-                    nombre: nameInput.value,
-                    correo: emailInput.value,
-                    mensaje: msgInput.value,
-                    tipo: msgTypeInput ? msgTypeInput.value : 'General'
-                };
-
-                fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors', // Importante para Google Apps Script
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(data)
-                })
-                    .then(response => {
-                        // Con no-cors no podemos leer la respuesta JSON, asumimos éxito si no hay error de red
-                        alert(lang === 'en' ? 'Message sent successfully! We will contact you soon.' : '¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.');
-                        commentForm.reset();
-                        commentWidget.classList.remove('active');
-                        localStorage.setItem('lastMsgSent', Date.now()); // Guardar timestamp
-                    })
-                    .catch(error => {
-                        console.error('Error:', error);
-                        alert(lang === 'en' ? 'There was an error sending the message. Please try again.' : 'Hubo un error al enviar el mensaje. Por favor intenta de nuevo.');
-                    })
-                    .finally(() => {
-                        btn.innerText = originalText;
-                        btn.disabled = false;
-                    });
-            });
-        }
-
-        /* Share Card Logic */
-
-        function shareCard(id, title) {
-            const url = `${window.location.origin}${window.location.pathname}#${id}`;
-            // Combine link into text to ensure visibility across apps (WhatsApp trick)
-            const text = `¡No te pierdas este programa en Signal Radio! 🎧\n\n${title}\n\nEscúchalo aquí: ${url}`;
-
-            if (navigator.share) {
-                navigator.share({
-                    title: 'Signal Radio',
-                    text: text
-                    // We remove 'url' property here to force text+url to be shared as a single block
-                    // This prevents some apps from dropping the text and only showing the link preview
-                }).catch(console.error);
-            } else {
-                // Determine language for alert
-                const lang = localStorage.getItem('siteLang') || 'es';
-                const alertMsg = lang === 'en' ? 'Link copied to clipboard!' : '¡Enlace copiado al portapapeles!';
-
-                // Fallback: Copy to clipboard
-                navigator.clipboard.writeText(text).then(() => {
-                    alert(alertMsg);
-                }).catch(err => {
-                    console.error('Error al copiar:', err);
-                    prompt('Copia este enlace:', url);
-                });
-            }
-        }
-
-        /* Sleep Timer Logic */
-        let sleepTimerInterval;
-        let sleepTimerEndTime;
-
-        function setSleepTimer(minutes, btn) {
-            const audioPlayer = document.getElementById('mainRadio');
-            const countdownEl = document.getElementById('timer-countdown');
-            const offBtn = document.getElementById('timer-off-btn');
-
-            // Clear existing timer
-            if (sleepTimerInterval) {
-                clearInterval(sleepTimerInterval);
-                sleepTimerInterval = null;
-            }
-
-            // Remove active classes
-            document.querySelectorAll('.timer-btn').forEach(b => b.classList.remove('active'));
-
-            if (minutes === 0) {
-                countdownEl.innerText = '';
-                offBtn.style.display = 'none';
-                return;
-            }
-
-            // Add active class to clicked button
-            if (btn) btn.classList.add('active');
-
-            sleepTimerEndTime = Date.now() + minutes * 60000;
-            offBtn.style.display = 'inline-block';
-
-            updateTimerDisplay();
-            sleepTimerInterval = setInterval(() => {
-                const now = Date.now();
-                if (now >= sleepTimerEndTime) {
-                    clearInterval(sleepTimerInterval);
-                    countdownEl.innerText = '';
-                    offBtn.style.display = 'none';
-                    document.querySelectorAll('.timer-btn').forEach(b => b.classList.remove('active'));
-                    if (audioPlayer) {
-                        audioPlayer.pause();
-                    }
-                    const widgetAudio = document.getElementById('widgetAudio');
-                    if (widgetAudio) {
-                        widgetAudio.pause();
-                        const widgetPlayBtn = document.getElementById('widgetPlayBtn');
-                        if (widgetPlayBtn) {
-                            widgetPlayBtn.classList.remove('playing');
-                            const i = widgetPlayBtn.querySelector('i');
-                            if (i) {
-                                i.classList.remove('bx-pause');
-                                i.classList.add('bx-play');
-                            }
-                        }
-                    }
-
-                    const lang = localStorage.getItem('siteLang') || 'es';
-                    const msg = translations[lang]['sleep_timer_msg'] || 'Good night!';
-                    setTimeout(() => alert(msg), 500); // Give pause time to execute
-                } else {
-                    updateTimerDisplay();
-                }
-            }, 1000);
-        }
-
-        function updateTimerDisplay() {
-            const countdownEl = document.getElementById('timer-countdown');
-            if (!countdownEl) return;
-            const remaining = sleepTimerEndTime - Date.now();
-            if (remaining > 0) {
-                const mins = Math.floor(remaining / 60000);
-                const secs = Math.floor((remaining % 60000) / 1000);
-                countdownEl.innerText = `${mins}:${secs.toString().padStart(2, '0')}`;
-            }
-        }
-    </script>
-
+    <audio id="radio" preload="none"></audio>
+
+    <dialog class="cristal" id="mensaje" aria-labelledby="mensaje-titulo">
+        <button class="boton linea cerrar" type="button" data-i18n="close">Cerrar</button>
+        <h2 id="mensaje-titulo" data-i18n="comment_title">Sugiere música o envía un mensaje</h2>
+        <form class="formulario" id="formulario">
+            <label><span data-i18n="f_name">Tu nombre</span><input name="nombre" autocomplete="name" required></label>
+            <label><span data-i18n="f_email">Tu correo (opcional)</span><input name="correo" type="email" autocomplete="email"></label>
+            <label><span data-i18n="f_type">Tipo de mensaje</span>
+                <select name="tipo">
+                    <option value="General" data-i18n="opt_general">Mensaje general</option>
+                    <option value="Focus" data-i18n="opt_focus">Música para concentrarse</option>
+                    <option value="Relax" data-i18n="opt_relax">Música para relajarse</option>
+                    <option value="Energy" data-i18n="opt_energy">Música para subir el ánimo</option>
+                </select>
+            </label>
+            <div class="visually-hidden" aria-hidden="true"><input name="b_check" tabindex="-1" autocomplete="off"></div>
+            <label><span data-i18n="f_msg">Tu sugerencia de canción o mensaje</span><textarea name="mensaje" required></textarea></label>
+            <button class="boton" type="submit" data-i18n="send">Enviar mensaje</button>
+            <p id="aviso-envio" role="status"></p>
+        </form>
+    </dialog>
+
+    <dialog class="cristal" id="como" aria-labelledby="como-titulo">
+        <button class="boton linea cerrar" type="button" data-i18n="close">Cerrar</button>
+        <h2 id="como-titulo" data-i18n="modal_title">Así funciona Signal</h2>
+        <ol class="pasos">
+            <li><h3 data-i18n="step1_title">Modo enfoque, instrumental</h3><p data-i18n="step1_desc">La base de nuestra programación es música instrumental curada para potenciar tu concentración, estudio o momentos de calma. Sin letras que distraigan.</p></li>
+            <li><h3 data-i18n="step2_title">Conexión humana</h3><p data-i18n="step2_desc">Intervenciones breves de voces de la diversidad cognitiva de todo el mundo. Historias y mensajes que te acompañan sin romper tu flujo de trabajo.</p></li>
+            <li><h3 data-i18n="step3_title">Espacio seguro</h3><p data-i18n="step3_desc">Un entorno libre de estridencias y ruidos molestos. Diseñado específicamente para la sensibilidad auditiva y el bienestar mental.</p></li>
+            <li><h3 data-i18n="step4_title">Tu turno al aire</h3><p data-i18n="step4_desc">Puedes enviar saludos, pedir canciones (enfoque, calma, energía) o grabar una nota de voz para ser parte de nuestra programación.</p></li>
+        </ol>
+        <button class="boton" type="button" data-escuchar data-i18n="modal_start">Entendido, quiero escuchar</button>
+    </dialog>
 </body>
 
 </html>
